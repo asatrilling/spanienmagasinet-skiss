@@ -409,6 +409,39 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 </a>
 </section>
 
+<section class="sektion lola-sek" id="lola">
+<div class="wrap lola-grid">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<p class="label guld">Din Spanienvärd</p>
+<h2 style="font-size: 54px">Fråga Marisol</h2>
+<span class="skrift" style="font-size: 44px; color: #7F6224">hon hittar rätt åt dig</span>
+<p style="font-size: 18px; line-height: 1.75; color: #3A4446; max-width: 46ch">Drömmer du om en resa, en vinter i solen eller att flytta för gott? Berätta, så visar Marisol vägen till rätt reportage, guide och expert i magasinet.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; color: #3A4446">
+<li>Svarar utifrån magasinets egna artiklar och guider</li>
+<li>Skickar frågor om skatt, juridik och djurhälsa vidare till experterna</li>
+<li>Kan hon inte svara skickas frågan till redaktionen, så att hon kan svara nästa gång</li>
+<li>Är en AI-assistent och säger alltid det</li>
+</ul>
+</div>
+<div class="chatt" role="region" aria-label="Chatt med Marisol, AI-assistent">
+<div class="chatt-topp"><span class="lola-avatar"><svg viewBox="0 0 100 44" aria-hidden="true"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt"></path></svg></span><span><b>Marisol</b><small>Spanienvärd på Spanien Magasinet</small></span><span class="ai-bricka">AI</span></div>
+<div class="chatt-lista" id="chatt-lista" aria-live="polite">
+<sc-for list="{{ meddelanden }}" as="m" hint-placeholder-count="3">
+<div class="{{ m.klass }}">
+<sc-if value="{{ m.lola }}" hint-placeholder-val="{{ true }}"><span class="lola-avatar liten"><svg viewBox="0 0 100 44" aria-hidden="true"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt"></path></svg></span></sc-if>
+<div class="bubbla"><span>{{ m.text }}</span>
+<sc-if value="{{ m.harLank }}" hint-placeholder-val="{{ false }}"><div class="msg-lankar"><a href="{{ m.l1.href }}">{{ m.l1.t }}</a><sc-if value="{{ m.har2 }}" hint-placeholder-val="{{ false }}"><a href="{{ m.l2.href }}">{{ m.l2.t }}</a></sc-if></div></sc-if>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ skriver }}" hint-placeholder-val="{{ false }}"><div class="msg lola"><span class="lola-avatar liten"><svg viewBox="0 0 100 44" aria-hidden="true"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt"></path></svg></span><div class="bubbla skriver" aria-label="Marisol skriver"><i></i><i></i><i></i></div></div></sc-if>
+</div>
+<div class="chips"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{ c.valj }}">{{ c.t }}</button></sc-for></div>
+<div class="chatt-in"><input aria-label="Skriv till Marisol" placeholder="Skriv till Marisol, till exempel: jag vill flytta med min hund" value="{{ chattText }}" onChange="{{ chattSkriv }}"><button type="button" onClick="{{ chattSkicka }}">Skicka</button></div>
+</div>
+</div>
+</section>
+
 <section class="wrap" id="senaste" style="padding-top: 110px; padding-bottom: 64px">
 <div class="sek-huvud">
 <div style="display: flex; flex-direction: column; gap: 10px"><p class="label guld">December 2026</p><h2 style="font-size: 50px">I senaste numret</h2></div>
@@ -482,39 +515,6 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <a href="#" class="tema" tabindex="-1" aria-hidden="true"><img src="bilder/6ebb6d25ebe3ac6a231110544eba4144.jpg" alt=""><span><b>Att bo i Spanien</b><small>Vita hus, blå fönster</small></span></a>
 <a href="#" class="tema" tabindex="-1" aria-hidden="true"><img src="bilder/a9171f6e8a0397d7f0f79224978b0794.jpg" alt=""><span><b>Resor</b><small>Byar, gränder, blomning</small></span></a>
 <a href="#" class="tema" tabindex="-1" aria-hidden="true"><img src="bilder/101bcba1642b6b899caf98f2956bfccf.jpg" alt=""><span><b>Kvällarna</b><small>När solen går ner</small></span></a>
-</div>
-</div>
-</section>
-
-<section class="sektion lola-sek" id="lola">
-<div class="wrap lola-grid">
-<div style="display: flex; flex-direction: column; gap: 20px">
-<p class="label guld">Din Spanienvärd</p>
-<h2 style="font-size: 54px">Fråga Marisol</h2>
-<span class="skrift" style="font-size: 44px; color: #7F6224">hon hittar rätt åt dig</span>
-<p style="font-size: 18px; line-height: 1.75; color: #3A4446; max-width: 46ch">Drömmer du om en resa, en vinter i solen eller att flytta för gott? Berätta, så visar Marisol vägen till rätt reportage, guide och expert i magasinet.</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; color: #3A4446">
-<li>Svarar utifrån magasinets egna artiklar och guider</li>
-<li>Skickar frågor om skatt, juridik och djurhälsa vidare till experterna</li>
-<li>Kan hon inte svara skickas frågan till redaktionen, så att hon kan svara nästa gång</li>
-<li>Är en AI-assistent och säger alltid det</li>
-</ul>
-</div>
-<div class="chatt" role="region" aria-label="Chatt med Marisol, AI-assistent">
-<div class="chatt-topp"><span class="lola-avatar"><svg viewBox="0 0 100 44" aria-hidden="true"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt"></path></svg></span><span><b>Marisol</b><small>Spanienvärd på Spanien Magasinet</small></span><span class="ai-bricka">AI</span></div>
-<div class="chatt-lista" id="chatt-lista" aria-live="polite">
-<sc-for list="{{ meddelanden }}" as="m" hint-placeholder-count="3">
-<div class="{{ m.klass }}">
-<sc-if value="{{ m.lola }}" hint-placeholder-val="{{ true }}"><span class="lola-avatar liten"><svg viewBox="0 0 100 44" aria-hidden="true"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt"></path></svg></span></sc-if>
-<div class="bubbla"><span>{{ m.text }}</span>
-<sc-if value="{{ m.harLank }}" hint-placeholder-val="{{ false }}"><div class="msg-lankar"><a href="{{ m.l1.href }}">{{ m.l1.t }}</a><sc-if value="{{ m.har2 }}" hint-placeholder-val="{{ false }}"><a href="{{ m.l2.href }}">{{ m.l2.t }}</a></sc-if></div></sc-if>
-</div>
-</div>
-</sc-for>
-<sc-if value="{{ skriver }}" hint-placeholder-val="{{ false }}"><div class="msg lola"><span class="lola-avatar liten"><svg viewBox="0 0 100 44" aria-hidden="true"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt"></path></svg></span><div class="bubbla skriver" aria-label="Marisol skriver"><i></i><i></i><i></i></div></div></sc-if>
-</div>
-<div class="chips"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{ c.valj }}">{{ c.t }}</button></sc-for></div>
-<div class="chatt-in"><input aria-label="Skriv till Marisol" placeholder="Skriv till Marisol, till exempel: jag vill flytta med min hund" value="{{ chattText }}" onChange="{{ chattSkriv }}"><button type="button" onClick="{{ chattSkicka }}">Skicka</button></div>
 </div>
 </div>
 </section>
