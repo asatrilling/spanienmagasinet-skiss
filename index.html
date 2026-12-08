@@ -363,7 +363,7 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <div id="app"></div>
 <template id="mall"><div class="sm" style="width: 100%; min-height: 100vh">
 
-<div class="koncept">Konceptskiss för en ny spanienmagasinet.se · november 2026</div>
+<div class="koncept">{{ ann.koncept }}</div>
 
 <header class="topp">
 <div class="wrap">
@@ -428,19 +428,19 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <div class="smala">
 <a href="#" class="smal"><div class="ram"><img src="bilder/26a68ce2b1f93b41ecb44f3557780e70.jpg" alt="Vitkalkade hus med röda pelargoner i Priego de Córdoba"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label guld">Reslust</span><h3 style="font-size: 24px">Priego de Córdoba, skönheten med flytande guld</h3><span class="vidare">Läs reportaget <i aria-hidden="true">→</i></span></a>
 <a href="#" class="smal"><div class="ram"><img src="bilder/028a1403c5478ad732364f64e4b0fa83.jpg" alt="En flaska Licor 43 och ett glas likör"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label guld">Mat &amp; dryck</span><h3 style="font-size: 24px">Likören med 43 ingredienser</h3><span class="vidare">Läs reportaget <i aria-hidden="true">→</i></span></a>
-<a href="#" class="smal"><div class="ram"><img src="bilder/bba5febb0a3daf6dc3ed3bae8801f4be.jpg" alt="Vita villor bland grönskan ovanför en badvik"><span class="annonsbricka">Annonsreportage</span><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label">I samarbete med [mäklaren]</span><h3 style="font-size: 24px">Så hittade de sitt hem vid Medelhavet</h3><span class="vidare">Läs annonsreportaget <i aria-hidden="true">→</i></span></a>
+<a href="#" class="smal"><div class="ram"><img src="bilder/bba5febb0a3daf6dc3ed3bae8801f4be.jpg" alt="Vita villor bland grönskan ovanför en badvik"><span class="annonsbricka">Annonsreportage</span><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label">I samarbete med {{ ann.maklare }}</span><h3 style="font-size: 24px">Så hittade de sitt hem vid Medelhavet</h3><span class="vidare">Läs annonsreportaget <i aria-hidden="true">→</i></span></a>
 </div>
 </section>
 
 <aside class="wrap" aria-label="Annons" style="padding-bottom: 110px">
 <div class="annons-markering"><span>Annons</span><span>Billboard · en annonsör per vecka</span></div>
-<a href="https://www.golfplaisir.se/golfresor/spanien" target="_blank" rel="noopener" class="billboard">
-<img src="bilder/ab0664fd12f2177fc032c10690e378aa.jpg" alt="Golfbana med sandbunkrar och havet i bakgrunden">
+<a href="{{ ann.bb.url }}" target="_blank" rel="noopener" class="billboard">
+<img src="{{ ann.bb.bild }}" alt="{{ ann.bb.alt }}">
 <div style="padding: 44px; display: flex; flex-direction: column; justify-content: center; gap: 12px">
-<p class="label guld">Golf Plaisir</p>
-<h3 style="font-size: 38px">Golf vid Medelhavet, allt är redan ordnat</h3>
-<p style="color: #5F6968; max-width: 44ch">Málaga, Costa de la Luz, Alicante och Mallorca. Golfresor till Spanien från experterna sedan 1992.</p>
-<span class="btn btn-linje" style="align-self: flex-start; margin-top: 8px">Se golfresorna i Spanien</span>
+<p class="label guld">{{ ann.bb.namn }}</p>
+<h3 style="font-size: 38px">{{ ann.bb.rubrik }}</h3>
+<p style="color: #5F6968; max-width: 44ch">{{ ann.bb.text }}</p>
+<span class="btn btn-linje" style="align-self: flex-start; margin-top: 8px">{{ ann.bb.knapp }}</span>
 </div>
 </a>
 </aside>
@@ -543,11 +543,11 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <p class="label" style="letter-spacing: .14em">Din budget</p>
 <div class="mk-budget"><sc-for list="{{ mk.budgetar }}" as="b" hint-placeholder-count="3"><button type="button" class="{{ b.klass }}" aria-pressed="{{ b.vald }}" onClick="{{ b.pick }}">{{ b.t }}</button></sc-for></div>
 <div class="mk-rad"><input type="email" aria-label="Din e-postadress" placeholder="Din e-postadress" value="{{ mk.epost }}" onChange="{{ mkSkriv }}"><button type="button" class="btn btn-guld" onClick="{{ mkSkicka }}">Kontakta mig</button></div>
-<button type="button" class="samtycke" aria-pressed="{{ mk.ok }}" onClick="{{ mkSamtycke }}"><span class="ruta" aria-hidden="true">{{ mk.bock }}</span><span>Jag samtycker till att Spanien Magasinet delar min e-post och budget med [mäklaren på {{ bo.kort }}], som kontaktar mig en gång.</span></button>
+<button type="button" class="samtycke" aria-pressed="{{ mk.ok }}" onClick="{{ mkSamtycke }}"><span class="ruta" aria-hidden="true">{{ mk.bock }}</span><span>Jag samtycker till att Spanien Magasinet delar min e-post och budget med {{ mkNamn }}, som kontaktar mig en gång.</span></button>
 <sc-if value="{{ mk.harFel }}" hint-placeholder-val="{{ false }}"><p role="alert" style="color: #8A1C2B; font-size: 14px">{{ mk.fel }}</p></sc-if>
 </sc-if>
 <sc-if value="{{ mk.klar }}" hint-placeholder-val="{{ false }}">
-<div role="status" style="display: flex; flex-direction: column; gap: 6px"><span class="skrift" style="font-size: 38px; color: #7F6224; line-height: 1">¡Perfecto!</span><p>[Mäklaren på {{ bo.kort }}] hör av sig till {{ mk.epost }} inom två arbetsdagar.</p></div>
+<div role="status" style="display: flex; flex-direction: column; gap: 6px"><span class="skrift" style="font-size: 38px; color: #7F6224; line-height: 1">¡Perfecto!</span><p>{{ mkNamnStor }} hör av sig till {{ mk.epost }} inom två arbetsdagar.</p></div>
 </sc-if>
 </div>
 </div>
@@ -578,7 +578,7 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <a href="#" class="steg"><span class="nr">4</span><h3 style="font-size: 26px">Skriv dig i Spanien</h3><p>Bor du där mer än tre månader registrerar du dig som EU-medborgare och skriver in dig i kommunen. Glöm inte Skatteverket hemma.</p><span class="vidare">Läs mer <i aria-hidden="true">→</i></span></a>
 <a href="#" class="steg"><span class="nr">5</span><h3 style="font-size: 26px">Sjukvården</h3><p>Har du svensk pension kan du ha rätt till spansk vård via intyget S1 från Försäkringskassan. Annars behövs en privat försäkring.</p><span class="vidare">Läs mer <i aria-hidden="true">→</i></span></a>
 <a href="#" class="steg"><span class="nr">6</span><h3 style="font-size: 26px">Pension och skatt</h3><p>Var du skattar påverkar mycket. Prata med en rådgivare som kan både de svenska och de spanska reglerna.</p><span class="vidare">Läs mer <i aria-hidden="true">→</i></span></a>
-<a href="#" class="steg husdjur"><div class="hund-sida"><img class="hund-bild" src="bilder/818f3f824268032466240828d90cbd9e.jpg" alt="Glad vit och brun hund som sitter i sanden"></div><div style="display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 30px">Ta med <span class="skrift" style="font-size: 1.4em; color: #7F6224; line-height: .8; vertical-align: -.08em">pälsklingen</span> till Spanien</h3><p>Den ska följa med, självklart. Det här behöver du ordna innan resan, och det här ska du tänka på när ni väl bor där.</p><div class="lista"><span>ID-märkning med chip</span><span>Rabiesvaccin i god tid</span><span>EU-pass för sällskapsdjur</span><span>Akta tallprocessionsspinnaren</span><span>Skydd mot sandmygga och fästingar</span><span>Gräsax på sommaren</span><span>Värmen på sommaren</span></div><p class="label" style="margin-top: 6px">I samarbete med Djurdoktorn</p></div><span class="vidare">Läs guiden <i aria-hidden="true">→</i></span></a>
+<a href="#" class="steg husdjur"><div class="hund-sida"><img class="hund-bild" src="bilder/818f3f824268032466240828d90cbd9e.jpg" alt="Glad vit och brun hund som sitter i sanden"></div><div style="display: flex; flex-direction: column; gap: 8px"><h3 style="font-size: 30px">Ta med <span class="skrift" style="font-size: 1.4em; color: #7F6224; line-height: .8; vertical-align: -.08em">pälsklingen</span> till Spanien</h3><p>Den ska följa med, självklart. Det här behöver du ordna innan resan, och det här ska du tänka på när ni väl bor där.</p><div class="lista"><span>ID-märkning med chip</span><span>Rabiesvaccin i god tid</span><span>EU-pass för sällskapsdjur</span><span>Akta tallprocessionsspinnaren</span><span>Skydd mot sandmygga och fästingar</span><span>Gräsax på sommaren</span><span>Värmen på sommaren</span></div><p class="label" style="margin-top: 6px">I samarbete med {{ ann.vet }}</p></div><span class="vidare">Läs guiden <i aria-hidden="true">→</i></span></a>
 </div>
 <div class="expert">
 <div style="display: flex; flex-direction: column; gap: 6px; max-width: 60ch"><span class="skrift" style="font-size: 40px; color: #E6CF96">Fråga experten</span><p>Advokat, skatterådgivare, mäklare och veterinär svarar på läsarnas frågor om att flytta, köpa och bo i Spanien.</p></div>
@@ -621,13 +621,13 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <section class="sektion resor-sek" id="resor">
 <div class="wrap">
 <div class="sek-huvud">
-<div style="display: flex; flex-direction: column; gap: 10px"><p class="label">Läsarresor</p><h2 style="font-size: 50px; color: #FFFFFF; display: flex; align-items: flex-end; gap: 22px; flex-wrap: wrap; line-height: 1"><span style="padding-bottom: .42em">Res med</span><span class="logo logo-fot" role="img" aria-label="Spanien Magasinet" style="font-size: 72px"><span class="logo-ord">spa<span class="enye">n<svg class="tilde" viewBox="0 0 100 44" aria-hidden="true"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#EF4650" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span>ıen</span><span class="logo-mag">Magasinet</span></span><span style="padding-bottom: .42em; display: inline-flex; align-items: center; gap: 18px">&amp; <a href="https://polyresor.se/" target="_blank" rel="noopener" aria-label="Polyresor"><img src="bilder/4c1626e37f1994205b7702734747c19a.png" alt="Polyresor" style="height: 30px; width: auto; display: block"></a></span></h2></div>
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 44ch"><p style="color: #D6DCDC">Små grupper och redaktionens favoritställen. Arrangeras tillsammans med <a href="https://polyresor.se/" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">Polyresor</a>, som skräddarsyr resan.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><p class="label">Läsarresor</p><h2 style="font-size: 50px; color: #FFFFFF; display: flex; align-items: flex-end; gap: 22px; flex-wrap: wrap; line-height: 1"><span style="padding-bottom: .42em">Res med</span><span class="logo logo-fot" role="img" aria-label="Spanien Magasinet" style="font-size: 72px"><span class="logo-ord">spa<span class="enye">n<svg class="tilde" viewBox="0 0 100 44" aria-hidden="true"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#EF4650" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span>ıen</span><span class="logo-mag">Magasinet</span></span><span style="padding-bottom: .42em; display: inline-flex; align-items: center; gap: 18px">&amp; <sc-if value="{{ ann.resaLogo }}" hint-placeholder-val="{{ true }}"><a href="https://polyresor.se/" target="_blank" rel="noopener" aria-label="Polyresor"><img src="bilder/4c1626e37f1994205b7702734747c19a.png" alt="Polyresor" style="height: 30px; width: auto; display: block"></a></sc-if><sc-if value="{{ ann.resaText }}" hint-placeholder-val="{{ false }}"><a href="{{ ann.resaUrl }}" target="_blank" rel="noopener" style="color: #FFFFFF; text-decoration: none">{{ ann.resaNamn }}</a></sc-if></span></h2></div>
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 44ch"><p style="color: #D6DCDC">Små grupper och redaktionens favoritställen. Arrangeras tillsammans med <a href="{{ ann.resaUrl }}" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">{{ ann.resaNamn }}</a>, som skräddarsyr resan.</p></div>
 </div>
 <div class="resor-grid">
-<div class="resa"><img src="bilder/ab0664fd12f2177fc032c10690e378aa.jpg" alt="Golfbana med bunker och havsutsikt"><div class="resa-text"><p class="label">Golf</p><h3 style="font-size: 28px; color: #FFFFFF">Golfvecka på Costa del Sol</h3><p>Fem rundor på banorna längs kusten, boende med havsutsikt och middag på redaktionens favoritkrog.</p><p style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #D9BE7C; margin-top: auto; padding-top: 6px">I samarbete med <a href="https://polyresor.se/" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">Polyresor</a></p><div class="resa-fakta" style="margin-top: 0"><span>[Mars 2027]</span><span>från [pris] kr</span></div></div></div>
-<div class="resa"><img src="bilder/d0355fdce2e3a822aa2a9d6ffbbcf4ec.jpg" alt="Paella med räkor"><div class="resa-text"><p class="label">Mat &amp; vin</p><h3 style="font-size: 28px; color: #FFFFFF">Mat- och vinvecka i Andalusien</h3><p>Bodegor i Jerez, tapasvandring i Málaga och en dag i köket med en spansk kock.</p><p style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #D9BE7C; margin-top: auto; padding-top: 6px">I samarbete med <a href="https://polyresor.se/" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">Polyresor</a></p><div class="resa-fakta" style="margin-top: 0"><span>[Maj 2027]</span><span>från [pris] kr</span></div></div></div>
-<div class="resa"><img src="bilder/5c75bfd957bb7477db75bb5bff24cf6e.jpg" alt="Palmer och sandstrand vid Medelhavet"><div class="resa-text"><p class="label">Provbo</p><h3 style="font-size: 28px; color: #FFFFFF">Provbo en vinter</h3><p>En månad i lägenhet på Solkusten med träffar om NIE, bostad och vård. Känn efter innan du flyttar.</p><p style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #D9BE7C; margin-top: auto; padding-top: 6px">I samarbete med <a href="https://polyresor.se/" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">Polyresor</a></p><div class="resa-fakta" style="margin-top: 0"><span>[Januari 2027]</span><span>från [pris] kr</span></div></div></div>
+<div class="resa"><img src="bilder/ab0664fd12f2177fc032c10690e378aa.jpg" alt="Golfbana med bunker och havsutsikt"><div class="resa-text"><p class="label">Golf</p><h3 style="font-size: 28px; color: #FFFFFF">Golfvecka på Costa del Sol</h3><p>Fem rundor på banorna längs kusten, boende med havsutsikt och middag på redaktionens favoritkrog.</p><p style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #D9BE7C; margin-top: auto; padding-top: 6px">I samarbete med <a href="{{ ann.resaUrl }}" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">{{ ann.resaNamn }}</a></p><div class="resa-fakta" style="margin-top: 0"><span>[Mars 2027]</span><span>från [pris] kr</span></div></div></div>
+<div class="resa"><img src="bilder/d0355fdce2e3a822aa2a9d6ffbbcf4ec.jpg" alt="Paella med räkor"><div class="resa-text"><p class="label">Mat &amp; vin</p><h3 style="font-size: 28px; color: #FFFFFF">Mat- och vinvecka i Andalusien</h3><p>Bodegor i Jerez, tapasvandring i Málaga och en dag i köket med en spansk kock.</p><p style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #D9BE7C; margin-top: auto; padding-top: 6px">I samarbete med <a href="{{ ann.resaUrl }}" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">{{ ann.resaNamn }}</a></p><div class="resa-fakta" style="margin-top: 0"><span>[Maj 2027]</span><span>från [pris] kr</span></div></div></div>
+<div class="resa"><img src="bilder/5c75bfd957bb7477db75bb5bff24cf6e.jpg" alt="Palmer och sandstrand vid Medelhavet"><div class="resa-text"><p class="label">Provbo</p><h3 style="font-size: 28px; color: #FFFFFF">Provbo en vinter</h3><p>En månad i lägenhet på Solkusten med träffar om NIE, bostad och vård. Känn efter innan du flyttar.</p><p style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #D9BE7C; margin-top: auto; padding-top: 6px">I samarbete med <a href="{{ ann.resaUrl }}" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 3px">{{ ann.resaNamn }}</a></p><div class="resa-fakta" style="margin-top: 0"><span>[Januari 2027]</span><span>från [pris] kr</span></div></div></div>
 </div>
 <div class="resa-anmal">
 <div style="display: flex; flex-direction: column; gap: 6px"><span class="skrift" style="font-size: 44px; color: #E6CF96; line-height: 1">Följ med oss</span><p style="color: #D6DCDC">Anmäl intresse så får du programmet och priset först. Det är inte bindande.</p></div>
@@ -740,11 +740,7 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <a href="#annonsera" class="lank">Bli partner</a>
 </div>
 <div class="partner-grid">
-<a href="#" class="partner" style="flex-direction: column; gap: 4px; text-decoration: none"><b style="font-weight: 500; color: #1E272A">Mäklare</b><span>[Partnerlogga]</span></a>
-<a href="https://polyresor.se/" target="_blank" rel="noopener" class="partner" style="flex-direction: column; gap: 4px; text-decoration: none"><b style="font-weight: 500; color: #1E272A">Golf- och gruppresor</b><img src="bilder/4c1626e37f1994205b7702734747c19a.png" alt="Polyresor" style="height: 16px; width: auto; filter: brightness(0); opacity: .8; margin-top: 4px"></a>
-<a href="#" class="partner" style="flex-direction: column; gap: 4px; text-decoration: none"><b style="font-weight: 500; color: #1E272A">Vin &amp; delikatesser</b><span>[Partnerlogga]</span></a>
-<a href="#" class="partner" style="flex-direction: column; gap: 4px; text-decoration: none"><b style="font-weight: 500; color: #1E272A">Hotell &amp; resor</b><span>[Partnerlogga]</span></a>
-<a href="#" class="partner" style="flex-direction: column; gap: 4px; text-decoration: none"><b style="font-weight: 500; color: #1E272A">Juridik &amp; ekonomi</b><span>[Partnerlogga]</span></a>
+<sc-for list="{{ ann.partner }}" as="pt" hint-placeholder-count="5"><a href="{{ pt.url }}" target="_blank" rel="noopener" class="partner" style="flex-direction: column; gap: 4px; text-decoration: none"><b style="font-weight: 500; color: #1E272A">{{ pt.label }}</b><sc-if value="{{ pt.harBild }}" hint-placeholder-val="{{ false }}"><img src="bilder/4c1626e37f1994205b7702734747c19a.png" alt="Polyresor" style="height: 16px; width: auto; filter: brightness(0); opacity: .8; margin-top: 4px"></sc-if><sc-if value="{{ pt.harNamn }}" hint-placeholder-val="{{ false }}"><span style="{{ pt.stil }}">{{ pt.namn }}</span></sc-if></a></sc-for>
 </div>
 </section>
 
@@ -956,7 +952,52 @@ var HJALP = [
   { kat: 'Flytt', namn: '[Flyttfirma]', ort: 'Malmö, flyttar till hela Spanien' },
   { kat: 'Veterinär', namn: '[Veterinärklinik]', ort: 'Uppsala' }
 ];
+
+var BILD = { golf: 'bilder/ab0664fd12f2177fc032c10690e378aa.jpg', villa: 'bilder/bba5febb0a3daf6dc3ed3bae8801f4be.jpg', hund: 'bilder/818f3f824268032466240828d90cbd9e.jpg', by: 'bilder/a9171f6e8a0397d7f0f79224978b0794.jpg', kvall: 'bilder/101bcba1642b6b899caf98f2956bfccf.jpg', strand: 'bilder/5c75bfd957bb7477db75bb5bff24cf6e.jpg', hus: 'bilder/6ebb6d25ebe3ac6a231110544eba4144.jpg' };
+var ALT = { golf: 'Golfbana med sandbunkrar och havet i bakgrunden', villa: 'Vita villor bland grönskan ovanför en badvik', hund: 'Glad vit och brun hund som sitter i sanden', by: 'Lila bougainvillea över en vit mur', kvall: 'Palm på stranden i solnedgång', strand: 'Palmer och sandstrand vid Medelhavet', hus: 'Vitt hus med blå fönster på en kullerstensgata' };
+/* En personlig förhandsvisning per tänkt annonsör: adressen ?for=<nyckel> */
+var KUNDER = {
+  golfplaisir: { namn: 'Golf Plaisir', url: 'https://www.golfplaisir.se/golfresor/spanien', typ: 'resa', ruta: 1, rutaNamn: 'Golfresor', bild: 'golf', rubrik: 'Golf vid Medelhavet, allt är redan ordnat', text: 'Málaga, Costa de la Luz, Alicante och Mallorca. Golfresor till Spanien från experterna sedan 1992.', knapp: 'Se golfresorna i Spanien' },
+  sunbirdie: { namn: 'Sunbirdie', url: '#', typ: 'resa', ruta: 1, rutaNamn: 'Golfresor', bild: 'golf', rubrik: 'Golfresor till Spaniens solkust', text: 'Spela banorna längs Medelhavet och låt någon annan sköta resten. Golf, sol och god mat i samma resa.', knapp: 'Se golfresorna' },
+  rolfsbuss: { namn: 'Rolfs Buss', url: '#', typ: 'resa', ruta: 1, rutaNamn: 'Bussresor', bild: 'by', rubrik: 'Till Spanien med buss, utan stress', text: 'Luta dig tillbaka och se Europa glida förbi genom fönstret. Resan blir en del av semestern.', knapp: 'Se bussresorna' },
+  albatross: { namn: 'Albatross Resor', url: '#', typ: 'resa', ruta: 1, rutaNamn: 'Gruppresor', bild: 'kvall', rubrik: 'Spanien i lugn takt', text: 'Upplev Spanien tillsammans med andra. Vi tar hand om planeringen, du tar hand om semestern.', knapp: 'Se resorna' },
+  hemnet: { namn: 'Hemnet Utland', url: 'https://www.hemnet.se/utland/spanien', typ: 'maklare', ruta: 0, rutaNamn: 'Bostäder', bild: 'villa', rubrik: 'Hitta ditt hem i Spanien', text: 'Bostäder från Costa del Sol till Mallorca, samlade på ett ställe och beskrivna på svenska.', knapp: 'Se bostäder i Spanien' },
+  fastighetsbyran: { namn: 'Fastighetsbyrån', url: 'https://www.fastighetsbyran.com/sv/spanien', typ: 'maklare', ruta: 0, rutaNamn: 'Mäklare', bild: 'villa', rubrik: 'Från drömmen till nycklarna i Spanien', text: 'En svensk mäklare med kontor på plats, som hjälper dig hela vägen till ditt hem vid Medelhavet.', knapp: 'Se bostäder i Spanien' },
+  husmanhagberg: { namn: 'HusmanHagberg', url: 'https://spanien.husmanhagberg.se', typ: 'maklare', ruta: 0, rutaNamn: 'Mäklare', bild: 'hus', rubrik: 'Ditt nästa hem kan ligga vid Medelhavet', text: 'Bostäder i Spanien med en svensk mäklare vid din sida, från första visning till kontrakt.', knapp: 'Se bostäder i Spanien' },
+  djurdoktorn: { namn: 'Djurdoktorn', url: 'https://djurdoktorn.nu', typ: 'vet', ruta: 2, rutaNamn: 'Djur & veterinär', bild: 'hund', rubrik: 'Svensk veterinär, i Sverige och i Spanien', text: 'Chip, vaccin och EU-pass före flytten, och en veterinär som talar svenska när ni väl är på plats.', knapp: 'Boka tid' },
+  escandinava: { namn: 'Clínica Dental Escandinava', url: '#', typ: 'tand', ruta: 2, rutaNamn: 'Hälsa & tandvård', bild: 'strand', rubrik: 'Tandvård på svenska i Los Boliches', text: 'Skandinavisk tandvård på Costa del Sol, med personal som pratar ditt språk.', knapp: 'Boka tid' },
+  scandinaviandental: { namn: 'Scandinavian Dental Clinic', url: '#', typ: 'tand', ruta: 2, rutaNamn: 'Hälsa & tandvård', bild: 'strand', rubrik: 'Tandvård på svenska i Torremolinos', text: 'Skandinavisk tandvård på Costa del Sol, med personal som pratar ditt språk.', knapp: 'Boka tid' },
+  sparsamskatt: { namn: 'Sparsam Skatt', url: '#', typ: 'skatt', ruta: 4, rutaNamn: 'Juridik & ekonomi', bild: 'hus', rubrik: 'Rätt skatt när du flyttar till Spanien', text: 'Pension, deklaration och bostad, med rådgivare som kan både svenska och spanska regler.', knapp: 'Boka rådgivning' }
+};
+var FOR_NYCKEL = (function () { try { return (new URLSearchParams(window.location.search).get('for') || '').toLowerCase(); } catch (e) { return ''; } })();
+var KUND = KUNDER[FOR_NYCKEL] || null;
+var ANN = (function () {
+  var k = KUND, gp = KUNDER.golfplaisir, bb = k || gp;
+  var a = {
+    koncept: k ? 'Förhandsvisning för ' + k.namn + ' · så kan ni synas på nya spanienmagasinet.se' : 'Konceptskiss för en ny spanienmagasinet.se · december 2026',
+    bb: { namn: bb.namn, url: bb.url, bild: BILD[bb.bild], alt: ALT[bb.bild], rubrik: bb.rubrik, text: bb.text, knapp: bb.knapp },
+    maklare: k && k.typ === 'maklare' ? k.namn : '[mäklaren]',
+    vet: k ? (k.typ === 'vet' ? k.namn : '[veterinären]') : 'Djurdoktorn',
+    resa: k && k.typ === 'resa'
+  };
+  a.resaLogo = !a.resa; a.resaText = a.resa;
+  a.resaNamn = a.resa ? k.namn : 'Polyresor';
+  a.resaUrl = a.resa ? k.url : 'https://polyresor.se/';
+  var stil = 'font-size: 12px; color: #8C8577';
+  var egen = "font-family: 'Bodoni Moda', serif; font-size: 19px; color: #1E272A; margin-top: 2px";
+  a.partner = [
+    { label: 'Mäklare', url: '#', harBild: false, harNamn: true, namn: '[Partnerlogga]', stil: stil },
+    { label: 'Golf- och gruppresor', url: 'https://polyresor.se/', harBild: true, harNamn: false, namn: '', stil: stil },
+    { label: 'Vin & delikatesser', url: '#', harBild: false, harNamn: true, namn: '[Partnerlogga]', stil: stil },
+    { label: 'Hotell & resor', url: '#', harBild: false, harNamn: true, namn: '[Partnerlogga]', stil: stil },
+    { label: 'Juridik & ekonomi', url: '#', harBild: false, harNamn: true, namn: '[Partnerlogga]', stil: stil }
+  ];
+  if (k) a.partner[k.ruta] = { label: k.rutaNamn, url: k.url, harBild: false, harNamn: true, namn: k.namn, stil: egen };
+  return a;
+})();
+var HJALP_KOPPLING = { maklare: 'Mäklare', vet: 'Veterinär', skatt: 'Skatt & pension' };
 var HJALP_KAT = ['Alla', 'Advokat', 'Skatt & pension', 'Mäklare', 'Försäkring', 'Flytt', 'Veterinär'];
+var HJALP_V = HJALP.map(function (h) { return KUND && HJALP_KOPPLING[KUND.typ] === h.kat ? Object.assign({}, h, { namn: KUND.namn }) : h; });
 var MK_BUDGET = ['Under 2 milj kr', '2–4 milj kr', 'Över 4 milj kr'];
 var LOLA = [
   { ord: ['hund', ' katt', 'husdjur', 'valp', 'pälskling'], svar: 'Pälsklingen ska förstås med! Börja med chip, rabiesvaccin och EU-pass i god tid. Och lär dig känna igen tallprocessionsspinnaren, larverna som är farliga för hundar på vårvintern. Veterinären går igenom allt i guiden.', l1: { t: 'Pälsklingen', href: '#flytta' }, l2: { t: 'Fråga veterinären', href: '#flytta' } },
@@ -1068,6 +1109,7 @@ class Component extends DCLogic {
     var bast = ['sol', 'blanca', 'mallorca', 'kanarie'].reduce(function (a, b) { return poang[b] > poang[a] ? b : a; }, 'sol');
     var bo = Object.assign({}, BO[bast], { klar: antal === 5, tom: antal < 5, matare: 'width:' + (antal * 20) + '%', kvar: antal === 0 ? 'Fem frågor kvar' : (5 - antal === 1 ? 'En fråga kvar' : (5 - antal) + ' frågor kvar') });
     return {
+      ann: ANN, mkNamn: ANN.maklare === '[mäklaren]' ? '[mäklaren på ' + bo.kort + ']' : ANN.maklare, mkNamnStor: ANN.maklare === '[mäklaren]' ? '[Mäklaren på ' + bo.kort + ']' : ANN.maklare,
       q1: boLista('q1'), q2: boLista('q2'), q3: boLista('q3'), q4: boLista('q4'), q5: boLista('q5'), bo: bo,
       meddelanden: s.meddelanden.map(function (m) { return { klass: m.fran === 'lola' ? 'msg lola' : (m.fran === 'notis' ? 'msg notis' : 'msg du'), lola: m.fran === 'lola', text: m.text, harLank: !!m.l1, har2: !!m.l2, l1: m.l1 || { t: '', href: '#' }, l2: m.l2 || { t: '', href: '#' } }; }),
       skriver: s.skriver, chattText: s.chattText,
@@ -1084,7 +1126,7 @@ class Component extends DCLogic {
       mkSamtycke: function () { self.setState({ mkOk: !self.state.mkOk, mkFel: '' }); },
       mkSkicka: function () { var st = self.state, e = (st.mkEpost || '').trim(); if (e.indexOf('@') < 1 || e.indexOf('.') < 0) { self.setState({ mkFel: 'Skriv en giltig e-postadress.' }); return; } if (!st.mkBudget) { self.setState({ mkFel: 'Välj ungefärlig budget.' }); return; } if (!st.mkOk) { self.setState({ mkFel: 'Bocka i samtycket så att vi får dela dina uppgifter med mäklaren.' }); return; } self.setState({ mkKlar: true, mkFel: '' }); },
       hjFilter: HJALP_KAT.map(function (t) { var v = s.hjKat === t; return { t: t, vald: v, klass: v ? 'vald' : '', pick: function () { self.setState({ hjKat: t }); } }; }),
-      hjLista: HJALP.filter(function (h) { return s.hjKat === 'Alla' || h.kat === s.hjKat; }),
+      hjLista: HJALP_V.filter(function (h) { return s.hjKat === 'Alla' || h.kat === s.hjKat; }),
       rs: { form: !s.rsKlar, klar: s.rsKlar, epost: s.rsEpost, resa: s.rsResa, harFel: !!s.rsFel, fel: s.rsFel },
       rsValj: function (e) { self.setState({ rsResa: e.target.value }); },
       rsSkriv: function (e) { self.setState({ rsEpost: e.target.value, rsFel: '' }); },
