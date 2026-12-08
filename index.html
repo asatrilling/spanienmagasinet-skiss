@@ -338,7 +338,12 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 .hjalp-filter button.vald{background:#1E272A;color:#FFFFFF;border-color:#1E272A}
 .hjalp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .hjalp-kort{background:#FFFFFF;border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:8px}
-.hjalp-kort .ort{font-size:14px;color:#5F6968}
+.hjalp-kort{transition:transform .25s,box-shadow .25s}.hjalp-kort:hover{transform:translateY(-3px);box-shadow:0 18px 30px -22px rgba(30,39,42,.45)}
+.hj-topp{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.hj-ikon{width:52px;height:52px;border-radius:50%;background:#F2EDE4;display:grid;place-items:center;flex:none}
+.hj-ikon svg{width:26px;height:26px;fill:none;stroke:#7F6224;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hj-text{color:#5F6968;font-size:16px;line-height:1.45}
+.hj-brickor{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .hjalp-kort .sv{align-self:flex-start;font-size:12px;letter-spacing:.08em;background:#F2EDE4;color:#7F6224;border-radius:999px;padding:4px 12px}
 .hjalp-kort a{margin-top:auto;padding-top:10px;color:#1E272A;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
 .hjalp-cta{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:24px 28px;border-radius:10px;background:#F2EDE4}
@@ -597,7 +602,7 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <div class="hjalp-filter" role="group" aria-label="Välj kategori"><sc-for list="{{ hjFilter }}" as="f" hint-placeholder-count="6"><button type="button" class="{{ f.klass }}" aria-pressed="{{ f.vald }}" onClick="{{ f.pick }}">{{ f.t }}</button></sc-for></div>
 <div class="hjalp-grid">
 <sc-for list="{{ hjLista }}" as="h" hint-placeholder-count="6">
-<div class="hjalp-kort"><p class="label guld">{{ h.kat }}</p><h3 style="font-size: 24px">{{ h.namn }}</h3><span class="sv">Kan Spanien</span><a href="#">Kontakta <i aria-hidden="true">→</i></a></div>
+<div class="hjalp-kort"><div class="hj-topp"><span class="hj-ikon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="{{ h.ikon }}"></path></svg></span><p class="label guld">{{ h.kat }}</p></div><h3 style="font-size: 24px">{{ h.namn }}</h3><p class="hj-text">{{ h.hjalper }}</p><div class="hj-brickor"><span class="sv">Kan Spanien</span><span class="sv">Svarar på svenska</span></div><a href="#">Kontakta <i aria-hidden="true">→</i></a></div>
 </sc-for>
 </div>
 <div class="hjalp-cta"><div style="display: flex; flex-direction: column; gap: 4px"><h3 style="font-size: 26px">Hjälper du svenskar att flytta till Spanien?</h3><p style="color: #5F6968">Synas här och i Marisols tips hela året, från [pris] kr per år.</p></div><a href="#annonsera" class="btn btn-guld">Bli listad</a></div>
@@ -611,7 +616,7 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <img class="hej-portratt" src="bilder/44ceeea48e4ddd432bd62f818010915b.png" alt="EvaLotta Pettersson, redaktör">
 <p class="label guld">Hälsning från redaktionen</p>
 <h2 style="font-size: 44px">Välkommen till vårt Spanien</h2>
-<p style="font-size: 18px; line-height: 1.75; color: #3A4446">[EvaLottas egen hälsning, tre till fyra meningar: varför magasinet finns, vad läsaren får uppleva och att redaktionen sitter på Solkusten.]</p>
+<p style="font-size: 18px; line-height: 1.75; color: #3A4446">Spanien Magasinet finns för dig som bär Spanien i hjärtat men ännu bor i Sverige. I varje nummer tar vi dig med till historiska platser, vackra resmål, god mat och allt det du inte redan visste om Spanien. Vi är en liten redaktion här på Solkusten, och genom Svenska Magasinet har vi berättat om livet i Spanien för svenskar i 36 år. Så koka en kopp kaffe och dröm dig bort till ljuset och värmen.</p>
 <span class="skrift" style="font-size: 50px; color: #7F6224">EvaLotta Pettersson</span>
 <p class="label">Redaktör, Solkusten</p>
 </div>
@@ -945,12 +950,12 @@ var FRAGOR = {
   q5: [{ id: 'a', t: 'Gärna svenska grannar', p: { blanca: 2, sol: 1, kanarie: 1 } }, { id: 'b', t: 'Hellre helt spanskt', p: { mallorca: 2 } }]
 };
 var HJALP = [
-  { kat: 'Advokat', namn: '[Advokatbyrå]', ort: 'Stockholm och Marbella' },
-  { kat: 'Skatt & pension', namn: '[Skatterådgivare]', ort: 'Göteborg' },
-  { kat: 'Mäklare', namn: '[Mäklare]', ort: 'Stockholm och Torrevieja' },
-  { kat: 'Försäkring', namn: '[Försäkringsbolag]', ort: 'Hela Sverige' },
-  { kat: 'Flytt', namn: '[Flyttfirma]', ort: 'Malmö, flyttar till hela Spanien' },
-  { kat: 'Veterinär', namn: '[Veterinärklinik]', ort: 'Uppsala' }
+  { kat: 'Advokat', namn: 'Gonvel & Kamph', hjalper: 'Bostadsköp, arv och testamente, med juridik i både Sverige och Spanien.', ikon: 'M12 4v16M8 20h8M5 7h14M5 7l-3 6h6zM19 7l-3 6h6zM2 13a3 2 0 0 0 6 0M16 13a3 2 0 0 0 6 0' },
+  { kat: 'Skatt & pension', namn: 'Sparsam Skatt', ny: true, generisk: 'Skatterådgivare som kan Spanien', hjalper: 'Pension, deklaration och skatt i två länder, så att du inte betalar dubbelt.', ikon: 'M19 5L5 19M4 6.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M15 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0' },
+  { kat: 'Mäklare', namn: 'Svensk Fastighetsförmedling', hjalper: 'Bostäder vid kusten och en svensk mäklare med dig hela vägen till nycklarna.', ikon: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6' },
+  { kat: 'Försäkring', namn: 'Svensk Utlandsförsäkring', ny: true, generisk: 'Försäkring för livet i Spanien', hjalper: 'Hem, hälsa och resor när du bor hela eller delar av året i Spanien.', ikon: 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z' },
+  { kat: 'Flytt', namn: 'Motala Sjöstads Europaflytt', hjalper: 'Bohaget packat, fraktat och uppburet, från dörren hemma till dörren i Spanien.', ikon: 'M2 6h11v10H2zM13 10h4l4 4v2h-8M4 17.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 17.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
+  { kat: 'Veterinär', namn: 'Djurdoktorn', ny: true, generisk: 'Veterinär med Spanienkunskap', hjalper: 'Chip, vaccin och EU-pass före flytten, och svar på svenska när ni är på plats.', ikon: 'M4.2 11a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M16.2 11a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M7.7 6.5a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M12.7 6.5a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M12 13c-3 0-5.5 3.5-5.5 5.5 0 1.6 1.4 2.3 2.8 1.8 1-.4 1.8-.6 2.7-.6s1.7.2 2.7.6c1.4.5 2.8-.2 2.8-1.8 0-2-2.5-5.5-5.5-5.5z' }
 ];
 
 var BILD = { golf: 'bilder/ab0664fd12f2177fc032c10690e378aa.jpg', villa: 'bilder/bba5febb0a3daf6dc3ed3bae8801f4be.jpg', hund: 'bilder/818f3f824268032466240828d90cbd9e.jpg', by: 'bilder/a9171f6e8a0397d7f0f79224978b0794.jpg', kvall: 'bilder/101bcba1642b6b899caf98f2956bfccf.jpg', strand: 'bilder/5c75bfd957bb7477db75bb5bff24cf6e.jpg', hus: 'bilder/6ebb6d25ebe3ac6a231110544eba4144.jpg' };
@@ -997,7 +1002,7 @@ var ANN = (function () {
 })();
 var HJALP_KOPPLING = { maklare: 'Mäklare', vet: 'Veterinär', skatt: 'Skatt & pension' };
 var HJALP_KAT = ['Alla', 'Advokat', 'Skatt & pension', 'Mäklare', 'Försäkring', 'Flytt', 'Veterinär'];
-var HJALP_V = HJALP.map(function (h) { return KUND && HJALP_KOPPLING[KUND.typ] === h.kat ? Object.assign({}, h, { namn: KUND.namn }) : h; });
+var HJALP_V = HJALP.map(function (h) { if (KUND && HJALP_KOPPLING[KUND.typ] === h.kat) return Object.assign({}, h, { namn: KUND.namn }); if (KUND && h.ny) return Object.assign({}, h, { namn: h.generisk }); return h; });
 var MK_BUDGET = ['Under 2 milj kr', '2–4 milj kr', 'Över 4 milj kr'];
 var LOLA = [
   { ord: ['hund', ' katt', 'husdjur', 'valp', 'pälskling'], svar: 'Pälsklingen ska förstås med! Börja med chip, rabiesvaccin och EU-pass i god tid. Och lär dig känna igen tallprocessionsspinnaren, larverna som är farliga för hundar på vårvintern. Veterinären går igenom allt i guiden.', l1: { t: 'Pälsklingen', href: '#flytta' }, l2: { t: 'Fråga veterinären', href: '#flytta' } },
