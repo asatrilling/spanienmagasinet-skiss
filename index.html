@@ -409,6 +409,34 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 </a>
 </section>
 
+<section class="wrap" id="senaste" style="padding-top: 110px; padding-bottom: 64px">
+<div class="sek-huvud">
+<div style="display: flex; flex-direction: column; gap: 10px"><p class="label guld">December 2026</p><h2 style="font-size: 50px">I senaste numret</h2></div>
+<a href="#numret" class="lank">Få nästa nummer hem</a>
+</div>
+<div class="reportage">
+<a href="#" class="rep">
+<div class="bild" style="aspect-ratio: 4/3"><img src="bilder/1188d42fb670069fe29147a7451aec3e.jpg" alt="Den romerska akvedukten i Segovia mot en blå himmel"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div>
+<div class="rad"><span class="label guld">Resor</span><span class="label">Av Felicia Sundblad</span></div>
+<h3 style="font-size: 38px">Kastilien och León, Spaniens historiska vagga</h3>
+<p style="max-width: 52ch">För historieälskaren är ett besök i Spaniens inland ett måste. Regionen lockar med medeltida monument, flera världsarv och några av landets främsta vinområden.</p>
+<span class="vidare">Läs reportaget <i aria-hidden="true">→</i></span>
+</a>
+<a href="#" class="rep">
+<div class="bild" style="aspect-ratio: 4/4.3"><img src="bilder/04916930d69f70f3eba68eca5e76f0c8.jpg" alt="Total solförmörkelse mot en svart himmel"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div>
+<div class="rad"><span class="label guld">Res &amp; upplev</span><span class="label">Av Felicia Sundblad</span></div>
+<h3 style="font-size: 34px">Det vill du inte missa i Spanien 2027</h3>
+<p>En total solförmörkelse, Champions League-finalen i Madrid och världsstjärnor på scen. 2027 blir ett ovanligt händelserikt år i Spanien.</p>
+<span class="vidare">Läs reportaget <i aria-hidden="true">→</i></span>
+</a>
+</div>
+<div class="smala">
+<a href="#" class="smal"><div class="ram"><img src="bilder/26a68ce2b1f93b41ecb44f3557780e70.jpg" alt="Vitkalkade hus med röda pelargoner i Priego de Córdoba"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label guld">Reslust</span><h3 style="font-size: 24px">Priego de Córdoba, skönheten med flytande guld</h3><span class="vidare">Läs reportaget <i aria-hidden="true">→</i></span></a>
+<a href="#" class="smal"><div class="ram"><img src="bilder/028a1403c5478ad732364f64e4b0fa83.jpg" alt="En flaska Licor 43 och ett glas likör"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label guld">Mat &amp; dryck</span><h3 style="font-size: 24px">Likören med 43 ingredienser</h3><span class="vidare">Läs reportaget <i aria-hidden="true">→</i></span></a>
+<a href="#" class="smal"><div class="ram"><img src="bilder/bba5febb0a3daf6dc3ed3bae8801f4be.jpg" alt="Vita villor bland grönskan ovanför en badvik"><span class="annonsbricka">Annonsreportage</span><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label">I samarbete med {{ ann.maklare }}</span><h3 style="font-size: 24px">Så hittade de sitt hem vid Medelhavet</h3><span class="vidare">Läs annonsreportaget <i aria-hidden="true">→</i></span></a>
+</div>
+</section>
+
 <section class="sektion lola-sek" id="lola">
 <div class="wrap lola-grid">
 <div style="display: flex; flex-direction: column; gap: 20px">
@@ -439,34 +467,6 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <div class="chips"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{ c.valj }}">{{ c.t }}</button></sc-for></div>
 <div class="chatt-in"><input aria-label="Skriv till Marisol" placeholder="Skriv till Marisol, till exempel: jag vill flytta med min hund" value="{{ chattText }}" onChange="{{ chattSkriv }}"><button type="button" onClick="{{ chattSkicka }}">Skicka</button></div>
 </div>
-</div>
-</section>
-
-<section class="wrap" id="senaste" style="padding-top: 110px; padding-bottom: 64px">
-<div class="sek-huvud">
-<div style="display: flex; flex-direction: column; gap: 10px"><p class="label guld">December 2026</p><h2 style="font-size: 50px">I senaste numret</h2></div>
-<a href="#numret" class="lank">Få nästa nummer hem</a>
-</div>
-<div class="reportage">
-<a href="#" class="rep">
-<div class="bild" style="aspect-ratio: 4/3"><img src="bilder/1188d42fb670069fe29147a7451aec3e.jpg" alt="Den romerska akvedukten i Segovia mot en blå himmel"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div>
-<div class="rad"><span class="label guld">Resor</span><span class="label">Av Felicia Sundblad</span></div>
-<h3 style="font-size: 38px">Kastilien och León, Spaniens historiska vagga</h3>
-<p style="max-width: 52ch">För historieälskaren är ett besök i Spaniens inland ett måste. Regionen lockar med medeltida monument, flera världsarv och några av landets främsta vinområden.</p>
-<span class="vidare">Läs reportaget <i aria-hidden="true">→</i></span>
-</a>
-<a href="#" class="rep">
-<div class="bild" style="aspect-ratio: 4/4.3"><img src="bilder/04916930d69f70f3eba68eca5e76f0c8.jpg" alt="Total solförmörkelse mot en svart himmel"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div>
-<div class="rad"><span class="label guld">Res &amp; upplev</span><span class="label">Av Felicia Sundblad</span></div>
-<h3 style="font-size: 34px">Det vill du inte missa i Spanien 2027</h3>
-<p>En total solförmörkelse, Champions League-finalen i Madrid och världsstjärnor på scen. 2027 blir ett ovanligt händelserikt år i Spanien.</p>
-<span class="vidare">Läs reportaget <i aria-hidden="true">→</i></span>
-</a>
-</div>
-<div class="smala">
-<a href="#" class="smal"><div class="ram"><img src="bilder/26a68ce2b1f93b41ecb44f3557780e70.jpg" alt="Vitkalkade hus med röda pelargoner i Priego de Córdoba"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label guld">Reslust</span><h3 style="font-size: 24px">Priego de Córdoba, skönheten med flytande guld</h3><span class="vidare">Läs reportaget <i aria-hidden="true">→</i></span></a>
-<a href="#" class="smal"><div class="ram"><img src="bilder/028a1403c5478ad732364f64e4b0fa83.jpg" alt="En flaska Licor 43 och ett glas likör"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label guld">Mat &amp; dryck</span><h3 style="font-size: 24px">Likören med 43 ingredienser</h3><span class="vidare">Läs reportaget <i aria-hidden="true">→</i></span></a>
-<a href="#" class="smal"><div class="ram"><img src="bilder/bba5febb0a3daf6dc3ed3bae8801f4be.jpg" alt="Vita villor bland grönskan ovanför en badvik"><span class="annonsbricka">Annonsreportage</span><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label">I samarbete med {{ ann.maklare }}</span><h3 style="font-size: 24px">Så hittade de sitt hem vid Medelhavet</h3><span class="vidare">Läs annonsreportaget <i aria-hidden="true">→</i></span></a>
 </div>
 </section>
 
@@ -950,12 +950,12 @@ var FRAGOR = {
   q5: [{ id: 'a', t: 'Gärna svenska grannar', p: { blanca: 2, sol: 1, kanarie: 1 } }, { id: 'b', t: 'Hellre helt spanskt', p: { mallorca: 2 } }]
 };
 var HJALP = [
-  { kat: 'Advokat', namn: 'Gonvel & Kamph', hjalper: 'Bostadsköp, arv och testamente, med juridik i både Sverige och Spanien.', ikon: 'M12 4v16M8 20h8M5 7h14M5 7l-3 6h6zM19 7l-3 6h6zM2 13a3 2 0 0 0 6 0M16 13a3 2 0 0 0 6 0' },
-  { kat: 'Skatt & pension', namn: 'Sparsam Skatt', ny: true, generisk: 'Skatterådgivare som kan Spanien', hjalper: 'Pension, deklaration och skatt i två länder, så att du inte betalar dubbelt.', ikon: 'M19 5L5 19M4 6.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M15 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0' },
-  { kat: 'Mäklare', namn: 'Svensk Fastighetsförmedling', hjalper: 'Bostäder vid kusten och en svensk mäklare med dig hela vägen till nycklarna.', ikon: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6' },
-  { kat: 'Försäkring', namn: 'Svensk Utlandsförsäkring', ny: true, generisk: 'Försäkring för livet i Spanien', hjalper: 'Hem, hälsa och resor när du bor hela eller delar av året i Spanien.', ikon: 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z' },
+  { kat: 'Advokat', namn: 'Jonas Nordgren Advokat', hjalper: 'Bostadsköp, arv och testamente, med juridik i både Sverige och Spanien.', ikon: 'M12 4v16M8 20h8M5 7h14M5 7l-3 6h6zM19 7l-3 6h6zM2 13a3 2 0 0 0 6 0M16 13a3 2 0 0 0 6 0' },
+  { kat: 'Skatt & pension', namn: 'Gonvel & Kamph', hjalper: 'Skattejurister för pension, deklaration och bostad i två länder, så att du inte betalar dubbelt.', ikon: 'M19 5L5 19M4 6.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M15 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0' },
+  { kat: 'Mäklare', namn: 'Homes4sale', hjalper: 'Tidningens egen mäklare, med bostäder vid kusten och hjälp hela vägen till nycklarna.', ikon: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6' },
+  { kat: 'Mäklare', namn: 'Svensk Fastighetsförmedling', hjalper: 'Bostäder i Spanien och en svensk mäklare med dig från första visning till kontrakt.', ikon: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6' },
   { kat: 'Flytt', namn: 'Motala Sjöstads Europaflytt', hjalper: 'Bohaget packat, fraktat och uppburet, från dörren hemma till dörren i Spanien.', ikon: 'M2 6h11v10H2zM13 10h4l4 4v2h-8M4 17.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 17.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
-  { kat: 'Veterinär', namn: 'Djurdoktorn', ny: true, generisk: 'Veterinär med Spanienkunskap', hjalper: 'Chip, vaccin och EU-pass före flytten, och svar på svenska när ni är på plats.', ikon: 'M4.2 11a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M16.2 11a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M7.7 6.5a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M12.7 6.5a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M12 13c-3 0-5.5 3.5-5.5 5.5 0 1.6 1.4 2.3 2.8 1.8 1-.4 1.8-.6 2.7-.6s1.7.2 2.7.6c1.4.5 2.8-.2 2.8-1.8 0-2-2.5-5.5-5.5-5.5z' }
+  { kat: 'Djur', namn: 'Dogman', hjalper: 'Allt för hunden i San Pedro och Fuengirola, när ni har flyttat ner tillsammans.', ikon: 'M4.2 11a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M16.2 11a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M7.7 6.5a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M12.7 6.5a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M12 13c-3 0-5.5 3.5-5.5 5.5 0 1.6 1.4 2.3 2.8 1.8 1-.4 1.8-.6 2.7-.6s1.7.2 2.7.6c1.4.5 2.8-.2 2.8-1.8 0-2-2.5-5.5-5.5-5.5z' }
 ];
 
 var BILD = { golf: 'bilder/ab0664fd12f2177fc032c10690e378aa.jpg', villa: 'bilder/bba5febb0a3daf6dc3ed3bae8801f4be.jpg', hund: 'bilder/818f3f824268032466240828d90cbd9e.jpg', by: 'bilder/a9171f6e8a0397d7f0f79224978b0794.jpg', kvall: 'bilder/101bcba1642b6b899caf98f2956bfccf.jpg', strand: 'bilder/5c75bfd957bb7477db75bb5bff24cf6e.jpg', hus: 'bilder/6ebb6d25ebe3ac6a231110544eba4144.jpg' };
@@ -983,8 +983,8 @@ var ANN = (function () {
   var a = {
     koncept: k ? 'Förhandsvisning för ' + k.namn + ' · så kan ni synas på nya spanienmagasinet.se' : 'Konceptskiss för en ny spanienmagasinet.se · december 2026',
     bb: { namn: bb.namn, url: bb.url, bild: BILD[bb.bild], alt: ALT[bb.bild], rubrik: bb.rubrik, text: bb.text, knapp: bb.knapp },
-    maklare: k && k.typ === 'maklare' ? k.namn : '[mäklaren]',
-    vet: k ? (k.typ === 'vet' ? k.namn : '[veterinären]') : 'Djurdoktorn',
+    maklare: k && k.typ === 'maklare' ? k.namn : 'Homes4sale',
+    vet: k && k.typ === 'vet' ? k.namn : 'Dogman',
     resa: k && k.typ === 'resa'
   };
   a.resaLogo = !a.resa; a.resaText = a.resa;
@@ -993,18 +993,18 @@ var ANN = (function () {
   var stil = 'font-size: 12px; color: #8C8577';
   var egen = "font-family: 'Bodoni Moda', serif; font-size: 19px; color: #1E272A; margin-top: 2px";
   a.partner = [
-    { label: 'Mäklare', url: '#', harBild: false, harNamn: true, namn: '[Partnerlogga]', stil: stil },
+    { label: 'Mäklare', url: '#', harBild: false, harNamn: true, namn: 'Homes4sale', stil: egen },
     { label: 'Golf- och gruppresor', url: 'https://polyresor.se/', harBild: true, harNamn: false, namn: '', stil: stil },
     { label: 'Vin & delikatesser', url: '#', harBild: false, harNamn: true, namn: '[Partnerlogga]', stil: stil },
     { label: 'Hotell & resor', url: '#', harBild: false, harNamn: true, namn: '[Partnerlogga]', stil: stil },
-    { label: 'Juridik & ekonomi', url: '#', harBild: false, harNamn: true, namn: '[Partnerlogga]', stil: stil }
+    { label: 'Juridik & ekonomi', url: '#', harBild: false, harNamn: true, namn: 'Gonvel & Kamph', stil: egen }
   ];
   if (k) a.partner[k.ruta] = { label: k.rutaNamn, url: k.url, harBild: false, harNamn: true, namn: k.namn, stil: egen };
   return a;
 })();
-var HJALP_KOPPLING = { maklare: 'Mäklare', vet: 'Veterinär', skatt: 'Skatt & pension' };
-var HJALP_KAT = ['Alla', 'Advokat', 'Skatt & pension', 'Mäklare', 'Försäkring', 'Flytt', 'Veterinär'];
-var HJALP_V = HJALP.map(function (h) { if (KUND && HJALP_KOPPLING[KUND.typ] === h.kat) return Object.assign({}, h, { namn: KUND.namn }); if (KUND && h.ny) return Object.assign({}, h, { namn: h.generisk }); return h; });
+var HJALP_KOPPLING = { maklare: 'Mäklare', vet: 'Djur', skatt: 'Skatt & pension' };
+var HJALP_KAT = ['Alla', 'Advokat', 'Skatt & pension', 'Mäklare', 'Flytt', 'Djur'];
+var HJALP_V = (function () { var kat = KUND ? HJALP_KOPPLING[KUND.typ] : null, ersatt = false; return HJALP.filter(function (h) { if (h.kat !== kat) return true; if (ersatt) return false; ersatt = true; return true; }).map(function (h) { return h.kat === kat ? Object.assign({}, h, { namn: KUND.namn }) : h; }); })();
 var MK_BUDGET = ['Under 2 milj kr', '2–4 milj kr', 'Över 4 milj kr'];
 var LOLA = [
   { ord: ['hund', ' katt', 'husdjur', 'valp', 'pälskling'], svar: 'Pälsklingen ska förstås med! Börja med chip, rabiesvaccin och EU-pass i god tid. Och lär dig känna igen tallprocessionsspinnaren, larverna som är farliga för hundar på vårvintern. Veterinären går igenom allt i guiden.', l1: { t: 'Pälsklingen', href: '#flytta' }, l2: { t: 'Fråga veterinären', href: '#flytta' } },
@@ -1116,7 +1116,7 @@ class Component extends DCLogic {
     var bast = ['sol', 'blanca', 'mallorca', 'kanarie'].reduce(function (a, b) { return poang[b] > poang[a] ? b : a; }, 'sol');
     var bo = Object.assign({}, BO[bast], { klar: antal === 5, tom: antal < 5, matare: 'width:' + (antal * 20) + '%', kvar: antal === 0 ? 'Fem frågor kvar' : (5 - antal === 1 ? 'En fråga kvar' : (5 - antal) + ' frågor kvar') });
     return {
-      ann: ANN, mkNamn: ANN.maklare === '[mäklaren]' ? '[mäklaren på ' + bo.kort + ']' : ANN.maklare, mkNamnStor: ANN.maklare === '[mäklaren]' ? '[Mäklaren på ' + bo.kort + ']' : ANN.maklare,
+      ann: ANN, mkNamn: ANN.maklare, mkNamnStor: ANN.maklare,
       q1: boLista('q1'), q2: boLista('q2'), q3: boLista('q3'), q4: boLista('q4'), q5: boLista('q5'), bo: bo,
       meddelanden: s.meddelanden.map(function (m) { return { klass: m.fran === 'lola' ? 'msg lola' : (m.fran === 'notis' ? 'msg notis' : 'msg du'), lola: m.fran === 'lola', text: m.text, harLank: !!m.l1, har2: !!m.l2, l1: m.l1 || { t: '', href: '#' }, l2: m.l2 || { t: '', href: '#' } }; }),
       skriver: s.skriver, chattText: s.chattText,
