@@ -189,6 +189,12 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 .plan b{font-family:'Jost',sans-serif;font-weight:500;font-size:36px;line-height:1;letter-spacing:.01em}
 .betal{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .betal span{font-size:12px;letter-spacing:.06em;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#FFFFFF;color:var(--ink)}
+.massa{display:grid;grid-template-columns:1.1fr 1fr;border-radius:4px;overflow:hidden;background:var(--sand)}
+.massa-bild{position:relative;min-height:460px}.massa-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.massa-datum{position:absolute;left:24px;top:24px;margin:0;background:#FFFFFF;color:#1E272A;border-radius:4px;padding:16px 22px;display:flex;flex-direction:column;gap:4px;text-align:center}
+.massa-datum b{font-family:'Bodoni Moda',serif;font-weight:500;font-size:38px;line-height:1}.massa-datum span{font-size:13px;letter-spacing:.08em}
+.massa-text{padding:48px 44px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.massa-fakta{margin:0;display:grid;gap:8px;font-size:16px}.massa-fakta div{display:grid;grid-template-columns:84px 1fr;gap:12px}.massa-fakta dt{color:#7F6224;font-weight:500}.massa-fakta dd{margin:0}
 .partner-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .partner{height:96px;border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;color:var(--mute);font-size:13px;letter-spacing:.08em}
 .fot{background:#1E272A;color:#CFC9BE;font-size:15px}
@@ -202,6 +208,7 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 .smala,.lasare{grid-template-columns:1fr}
 .tema{width:240px;height:330px}
 .billboard{grid-template-columns:1fr}.billboard img{height:240px}
+.massa{grid-template-columns:1fr}.massa-bild{min-height:260px}.massa-text{padding:36px 24px}
 .format-grid{grid-template-columns:1fr 1fr}
 .siffror{grid-template-columns:1fr 1fr}.siffror > :first-child{grid-column:1/-1}
 .partner-grid{grid-template-columns:repeat(2,1fr)}
@@ -609,6 +616,21 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 </div>
 </section>
 
+<section class="sektion" id="massan" style="border-top: 1px solid #E4DED3">
+<div class="wrap">
+<div class="massa">
+<div class="massa-bild"><img src="bilder/bba5febb0a3daf6dc3ed3bae8801f4be.jpg" alt="Vita villor bland grönskan ovanför en badvik"><p class="massa-datum"><b>27–28</b><span>februari 2027</span></p></div>
+<div class="massa-text">
+<p class="label guld">Göteborg · Köpa Hus Utomlands</p>
+<h2 style="font-size: 50px">Träffa oss på mässan</h2>
+<p style="color: #5F6968; max-width: 46ch">Drömmer du om ett hem i Spanien? Kom och prata med oss på Spanien Magasinet, och träffa mäklare, jurister och andra experter på samma ställe.</p>
+<dl class="massa-fakta"><div><dt>Var</dt><dd>Elite Park Avenue, Kungsportsavenyen 36–38</dd></div><div><dt>Lördag</dt><dd>10.30–17.00</dd></div><div><dt>Söndag</dt><dd>10.30–16.00</dd></div><div><dt>Entré</dt><dd>Fri när du förbokar biljett</dd></div></dl>
+<a href="https://www.fairmedia.se/fri-entre/" target="_blank" rel="noopener" class="btn btn-guld" style="align-self: flex-start">Boka fri entré</a>
+</div>
+</div>
+</div>
+</section>
+
 <section class="hej-bild" aria-label="Hälsning från redaktionen">
 <img class="hej-bg" src="bilder/65e37731cfd1d266d5926347b47b4e76.jpg" alt="Kvinna gör yoga vid havet i solnedgången">
 <div class="wrap hej-inne">
@@ -885,7 +907,7 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <div class="wrap" style="padding-top: 64px; padding-bottom: 40px">
 <div class="fot-grid">
 <div><p class="logo logo-fot"><span class="logo-ord">spa<span class="enye">n<svg class="tilde" viewBox="0 0 100 44" aria-hidden="true"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#EF4650" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span>ıen</span><span class="logo-mag">Magasinet</span></p><p style="margin-top: 14px; max-width: 60ch">Kultur, golf, mat &amp; vin för dig som längtar till Spanien.</p></div>
-<nav aria-label="Läs"><h4>Läs</h4><a href="#senaste">Senaste numret</a><a href="#teman">Teman</a><a href="#resor">Läsarresor</a><a href="#hitta-hjalp">Hjälp inför flytten</a><a href="#">Om oss</a></nav>
+<nav aria-label="Läs"><h4>Läs</h4><a href="#senaste">Senaste numret</a><a href="#teman">Teman</a><a href="#resor">Läsarresor</a><a href="#hitta-hjalp">Hjälp inför flytten</a><a href="#massan">Träffa oss på mässan</a><a href="#">Om oss</a></nav>
 <nav aria-label="Prenumerera"><h4>Prenumerera</h4><a href="#numret">Digital eller tryckt</a><a href="#ge-bort">Ge bort</a><a href="#">Kundservice</a></nav>
 <nav aria-label="Följ oss"><h4>Följ oss</h4><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Svenska Magasinet</a></nav>
 </div>
