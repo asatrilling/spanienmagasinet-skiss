@@ -189,8 +189,8 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 .plan b{font-family:'Jost',sans-serif;font-weight:500;font-size:36px;line-height:1;letter-spacing:.01em}
 .betal{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .betal span{font-size:12px;letter-spacing:.06em;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#FFFFFF;color:var(--ink)}
-.partner-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.partner{height:96px;border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px;letter-spacing:.08em}
+.partner-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.partner{height:96px;border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;color:var(--mute);font-size:13px;letter-spacing:.08em}
 .fot{background:#1E272A;color:#CFC9BE;font-size:15px}
 .fot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
 .fot h4{font-family:'Jost',sans-serif;font-weight:500;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#D9BE7C;margin:0 0 14px}
@@ -745,7 +745,7 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <a href="#annonsera" class="lank">Bli partner</a>
 </div>
 <div class="partner-grid">
-<sc-for list="{{ ann.partner }}" as="pt" hint-placeholder-count="5"><a href="{{ pt.url }}" target="_blank" rel="noopener" class="partner" style="flex-direction: column; gap: 4px; text-decoration: none"><b style="font-weight: 500; color: #1E272A">{{ pt.label }}</b><sc-if value="{{ pt.harNamn }}" hint-placeholder-val="{{ false }}"><span style="{{ pt.stil }}">{{ pt.namn }}</span></sc-if></a></sc-for>
+<sc-for list="{{ ann.partner }}" as="pt" hint-placeholder-count="8"><a href="{{ pt.url }}" target="_blank" rel="noopener" class="partner" style="flex-direction: column; gap: 4px; text-decoration: none"><b style="font-weight: 500; color: #1E272A">{{ pt.label }}</b><sc-if value="{{ pt.harNamn }}" hint-placeholder-val="{{ false }}"><span style="{{ pt.stil }}">{{ pt.namn }}</span></sc-if></a></sc-for>
 </div>
 </section>
 
@@ -950,7 +950,7 @@ var FRAGOR = {
   q5: [{ id: 'a', t: 'Gärna svenska grannar', p: { blanca: 2, sol: 1, kanarie: 1 } }, { id: 'b', t: 'Hellre helt spanskt', p: { mallorca: 2 } }]
 };
 var HJALP = [
-  { kat: 'Advokat', namn: 'Jonas Nordgren Advokat', hjalper: 'Bostadsköp, arv och testamente, med juridik i både Sverige och Spanien.', ikon: 'M12 4v16M8 20h8M5 7h14M5 7l-3 6h6zM19 7l-3 6h6zM2 13a3 2 0 0 0 6 0M16 13a3 2 0 0 0 6 0' },
+  { kat: 'Advokat', namn: 'Advokatfirman Nordgren', hjalper: 'Bostadsköp, arv och testamente, med juridik i både Sverige och Spanien.', ikon: 'M12 4v16M8 20h8M5 7h14M5 7l-3 6h6zM19 7l-3 6h6zM2 13a3 2 0 0 0 6 0M16 13a3 2 0 0 0 6 0' },
   { kat: 'Skatt & pension', namn: 'Gonvel & Kamph', hjalper: 'Skattejurister för pension, deklaration och bostad i två länder, så att du inte betalar dubbelt.', ikon: 'M19 5L5 19M4 6.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M15 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0' },
   { kat: 'Mäklare', namn: 'Homes4sale', hjalper: 'Tidningens egen mäklare, med bostäder vid kusten och hjälp hela vägen till nycklarna.', ikon: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6' },
   { kat: 'Mäklare', namn: 'Svensk Fastighetsförmedling', hjalper: 'Bostäder i Spanien och en svensk mäklare med dig från första visning till kontrakt.', ikon: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6' },
@@ -979,7 +979,7 @@ var KUNDER = {
 var FOR_NYCKEL = (function () { try { return (new URLSearchParams(window.location.search).get('for') || '').toLowerCase(); } catch (e) { return ''; } })();
 var KUND = KUNDER[FOR_NYCKEL] || null;
 var ANN = (function () {
-  var k = KUND, gp = KUNDER.golfplaisir, bb = k || gp;
+  var k = KUND, bb = k || { namn: 'Costadelgolf', url: 'https://costadelgolf.com', bild: 'golf', rubrik: 'Boka din golf snabbt, enkelt och tryggt', text: 'Costadelgolf jobbar för de bästa priserna på kusten. Se dagens priser online.', knapp: 'Se dagens priser' };
   var a = {
     koncept: k ? 'Förhandsvisning för ' + k.namn + ' · så kan ni synas på nya spanienmagasinet.se' : 'Konceptskiss för en ny spanienmagasinet.se · december 2026',
     bb: { namn: bb.namn, url: bb.url, bild: BILD[bb.bild], alt: ALT[bb.bild], rubrik: bb.rubrik, text: bb.text, knapp: bb.knapp },
@@ -992,14 +992,17 @@ var ANN = (function () {
   a.resaUrl = a.resa ? k.url : '#';
   var stil = 'font-size: 12px; color: #8C8577';
   var egen = "font-family: 'Bodoni Moda', serif; font-size: 19px; color: #1E272A; margin-top: 2px";
+  /* Befintliga annonsörer i tidningen, byts ut efter hand. Platserna 0, 1, 2 och 4 används av förhandsvisningarna (ruta). */
   a.partner = [
-    { label: 'Mäklare', url: '#', harBild: false, harNamn: true, namn: 'Homes4sale', stil: egen },
-    { label: 'Golfresor', url: 'https://www.golfplaisir.se/golfresor/spanien', harNamn: true, namn: 'Golf Plaisir', stil: egen },
-    { label: 'Hyrbil', url: '#', harNamn: true, namn: 'All Cylinders', stil: egen },
-    { label: 'Hotell', url: '#', harNamn: true, namn: 'Marsenses', stil: egen },
-    { label: 'Juridik & ekonomi', url: '#', harBild: false, harNamn: true, namn: 'Gonvel & Kamph', stil: egen }
+    { label: 'Mäklare', url: 'https://homes4sale.es', harNamn: true, namn: 'Homes4sale', stil: egen },
+    { label: 'Golf', url: 'https://costadelgolf.com', harNamn: true, namn: 'Costadelgolf', stil: egen },
+    { label: 'Hyrbil', url: 'https://www.cylinders.rent', harNamn: true, namn: 'All Cylinders', stil: egen },
+    { label: 'Hotell', url: 'https://www.marsenses.com', harNamn: true, namn: 'Marsenses', stil: egen },
+    { label: 'Skatt & juridik', url: 'https://www.gonvelkamph.net', harNamn: true, namn: 'Gonvel & Kamph', stil: egen },
+    { label: 'Advokat', url: 'https://www.advokatnordgren.com', harNamn: true, namn: 'Advokatfirman Nordgren', stil: egen },
+    { label: 'Mat & restaurang', url: 'https://www.svenskamagasinet.es/restaurangguiden', harNamn: true, namn: 'Restaurangguiden', stil: egen },
+    { label: 'Hälsa · Fredrik Paulún', url: 'https://www.astrea-longevity.se', harNamn: true, namn: 'Astrea Longevity', stil: egen }
   ];
-  if (k && k.typ !== 'resa') a.partner[1] = { label: 'Skola', url: '#', harNamn: true, namn: 'Svenska Skolan Marbella', stil: egen };
   if (k) a.partner[k.ruta] = { label: k.rutaNamn, url: k.url, harBild: false, harNamn: true, namn: k.namn, stil: egen };
   return a;
 })();
