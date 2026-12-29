@@ -539,9 +539,10 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <div class="bok-knappar"><button type="button" aria-label="Föregående uppslag" onClick="{{ bok.forra }}">←</button><span aria-live="polite">{{ bok.text }}</span><button type="button" aria-label="Nästa uppslag" onClick="{{ bok.nasta }}">→</button></div>
 </div>
 <div class="lockelse-text">
-<p class="label" style="color: #D9BE7C">Tjuvkika i decembernumret</p>
-<h3 style="font-size: 40px; color: #FFFFFF">Nyfiken på svaren?</h3>
-<p style="color: rgba(255,255,255,.86); max-width: 46ch">Med digital prenumeration läser du hela numret direkt, och de åtta senaste numren. Eller få nästa nummer hem i brevlådan.</p>
+<p class="label" style="color: #D9BE7C">För dig som drömmer om Spanien</p>
+<h3 style="font-size: 46px; color: #FFFFFF">Är du livsnjutare?</h3>
+<p style="color: #FFFFFF; font-size: 21px; line-height: 1.55; max-width: 34ch">Älskar du Spanien? Maten och vinet, kulturen och resorna, golfen, solen och livskvaliteten?</p>
+<span class="skrift" style="font-size: 36px; line-height: 1.2; color: #FFD25A">Då är det här din tidning.</span>
 <div class="lockelse-val"><button type="button" class="btn btn-linje-ljus" style="background: transparent; border: 0; cursor: pointer" onClick="{{ bok.vidare }}">{{ bok.knapp }}</button></div>
 </div>
 </div>
@@ -1296,7 +1297,7 @@ class Component extends DCLogic {
       bok: {
         klass: 'bok-scen b' + s.blad,
         text: ['Klicka och tjuvkika', 'Kastilien och León', 'Spanien 2027', 'Priego de Córdoba', 'Likör 43'][s.blad],
-        knapp: ['Öppna tidningen', 'Nästa fråga', 'Nästa fråga', 'Nästa fråga', 'Börja om'][s.blad],
+        knapp: ['Öppna tidningen', 'Bläddra vidare', 'Bläddra vidare', 'Bläddra vidare', 'Till omslaget'][s.blad],
         vidare: function () { self.setState({ blad: (self.state.blad + 1) % 5 }); },
         nasta: function () { self.setState({ blad: Math.min(4, self.state.blad + 1) }); },
         forra: function () { self.setState({ blad: Math.max(0, self.state.blad - 1) }); }
