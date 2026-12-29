@@ -104,13 +104,12 @@ a{color:#1E272A}a:hover{color:#7A5C1E}
 @keyframes bokvagg{from{transform:rotateY(-6deg) rotateX(2deg)}to{transform:rotateY(9deg) rotateX(-1deg)}}
 .bok{position:relative;width:var(--w);aspect-ratio:600/848;margin-left:var(--w);transform-style:preserve-3d;cursor:pointer;transform:rotateX(9deg);transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
 .b0 .bok{transform:translateX(calc(var(--w)*-.5)) rotateX(7deg) rotateY(-26deg)}
-.b0 .bok-vagg:hover .bok{transform:translateX(calc(var(--w)*-.5)) rotateX(3deg) rotateY(-12deg) scale(1.03)}
+.b0:hover .bok{transform:translateX(calc(var(--w)*-.5)) rotateX(3deg) rotateY(-12deg) scale(1.03)}
 .blad{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
 .blad img,.bok-fraga{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .blad img{display:block}
-.bok-fraga{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:26px;text-align:center;background:linear-gradient(90deg,#E9E2D3,#FCFBF8 14%);color:#5F6968}
-.bok-fraga .skrift{font-size:35px;line-height:1.2;color:#A32232}
-.bok-fraga p{font-size:14px}
+.bok-fraga{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding:34px 20px 0;text-align:center;background:linear-gradient(90deg,#E9E2D3,#FCFBF8 14%);color:#5F6968}
+.bok-fraga .skrift{font-size:34px;line-height:1.15;color:#A32232}
 .blad .fram{border-radius:1px 4px 4px 1px}.blad .bak{transform:rotateY(180deg);border-radius:4px 1px 1px 4px}
 .s1{transform:translateZ(4px)}.s2{transform:translateZ(3px)}.s3{transform:translateZ(2px)}.s4{transform:translateZ(1px)}
 .bok-scen:not(.b0) .s1{transform:translateZ(1px) rotateY(-180deg)}
@@ -118,9 +117,29 @@ a{color:#1E272A}a:hover{color:#7A5C1E}
 .b3 .s3,.b4 .s3{transform:translateZ(3px) rotateY(-180deg)}
 .b4 .s4{transform:translateZ(4px) rotateY(-180deg)}
 .bok-kant{position:absolute;top:2px;bottom:2px;right:-6px;width:12px;transform:translateZ(-6px) rotateY(90deg);background:repeating-linear-gradient(90deg,#FFFFFF 0 1px,#CFC8BB 1px 2px)}
-.bok-slut{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px;background:#FCFBF8;color:#1E272A;border-radius:1px 4px 4px 1px;text-align:center;align-items:center}
-.bok-slut .skrift{font-size:36px;line-height:1.15;color:#A32232}
-.bok-slut a{padding:12px 22px;border-radius:999px;background:#8C6D28;color:#FFFFFF;text-decoration:none;font-weight:500}
+.bok-scen{position:relative}
+.bok::before{content:"";position:absolute;top:5%;bottom:-7%;left:-3%;right:-6%;background:rgba(3,14,20,.72);filter:blur(26px);border-radius:12px;transform:translateZ(-22px);transition:left 1.1s cubic-bezier(.45,.05,.2,1);pointer-events:none}
+.bok-scen:not(.b0) .bok::before{left:-104%}
+.bok-tryck{position:absolute;z-index:2;top:0;left:0;width:var(--w);height:calc(var(--w)*1.413);padding:0;border:0;background:transparent;cursor:pointer}
+.b0 .bok-tryck{left:calc(var(--w)*.5)}
+.bok-tryck:focus-visible{outline:2px solid #D9BE7C;outline-offset:4px}
+.bok-kop{position:absolute;z-index:3;left:calc(var(--w) + 18px);width:calc(var(--w) - 36px);top:calc(var(--w)*1.413 - 22px);transform:translateY(-100%);display:flex;flex-direction:column;gap:11px;transition:opacity .45s .55s,visibility 0s .55s}
+.b0 .bok-kop{opacity:0;visibility:hidden;transition:none}
+.kop{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;border-radius:999px;font-family:'Jost',sans-serif;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .25s}
+.kop b{font-weight:600;line-height:1.2}.kop small{font-size:14px;line-height:1.25}
+.kop i{font-style:normal;display:inline-block;transition:transform .25s}
+.kop-nu{min-height:72px;border:0;background:linear-gradient(180deg,#FFD25A,#F5AE1B);color:#1E272A;box-shadow:0 5px 0 #B87A08,0 16px 26px -8px rgba(184,122,8,.65);animation:koplockar 2.8s ease-in-out 1.2s infinite}
+.kop-nu b{font-size:23px}
+.kop-nu::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-45%;width:32%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:kopglans 2.8s ease-in-out 1.2s infinite}
+.kop-nu:hover,.kop-nu:focus-visible{animation:none;transform:translateY(-3px) scale(1.04);box-shadow:0 8px 0 #B87A08,0 24px 34px -8px rgba(184,122,8,.75)}
+.kop-nu:hover i{transform:translateX(7px)}
+.kop-nu:active{transform:translateY(4px);box-shadow:0 1px 0 #B87A08,0 6px 12px -4px rgba(184,122,8,.6)}
+.kop-hem{min-height:56px;border:1.5px solid #1E272A;background:#FFFFFF;color:#1E272A}
+.kop-hem b{font-size:16px;font-weight:500}.kop-hem small{font-size:13px;color:#5F6968}
+.kop-hem:hover{background:#1E272A;color:#FFFFFF;transform:translateY(-2px)}.kop-hem:hover small{color:#FFFFFF}
+.kop:focus-visible{outline:3px solid #1E3A44;outline-offset:3px}
+@keyframes koplockar{0%,55%,100%{transform:scale(1)}20%{transform:scale(1.045)}}
+@keyframes kopglans{0%,25%{left:-45%}65%,100%{left:125%}}
 .bok-knappar{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:30px;color:rgba(255,255,255,.86);font-size:15px}
 .bok-knappar span{min-width:150px;text-align:center}
 .bok-knappar button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:transparent;color:#FFFFFF;font-size:19px;cursor:pointer}
@@ -128,8 +147,9 @@ a{color:#1E272A}a:hover{color:#7A5C1E}
 .bok-knappar button:focus-visible{outline:2px solid #D9BE7C;outline-offset:3px}
 @media (max-width:1180px){.lockelse{--w:220px;gap:40px;padding:44px 36px 34px}}
 @media (max-width:980px){.lockelse{--w:min(41vw,260px);grid-template-columns:1fr;justify-items:center;padding:36px 16px 34px}.lockelse-text{width:100%;padding:0 8px}}
-@media (max-width:640px){.bok-slut,.bok-fraga{padding:10px;gap:9px}.bok-fraga .skrift{font-size:21px}.bok-fraga .label{font-size:9px}.bok-fraga p{font-size:12px}.bok-slut .skrift{font-size:24px}.bok-slut p{font-size:13px;line-height:1.35}.bok-slut a{padding:9px 14px;font-size:14px}}
-@media (prefers-reduced-motion:reduce){.bok-vagg{animation:none}.bok,.blad{transition:none}}
+@media (min-width:981px) and (max-width:1180px){.bok-fraga{padding-top:20px;gap:10px}.bok-fraga .skrift{font-size:28px}.kop-nu{min-height:62px}.kop-hem{min-height:50px}}
+@media (max-width:640px){.bok-fraga{padding:14px 8px 0}.bok-fraga .label{display:none}.bok-fraga .skrift{font-size:21px}.bok-kop{left:calc(var(--w) + 9px);width:calc(var(--w) - 18px);top:calc(var(--w)*1.413 - 12px);gap:9px}.kop-nu{min-height:54px}.kop-nu b{font-size:18px}.kop small,.kop-hem small{font-size:12px}.kop-hem{min-height:44px}.kop-hem b{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.bok-vagg,.kop-nu,.kop-nu::after{animation:none}.bok,.blad{transition:none}}
 .smal img{width:100%;height:220px;object-fit:cover;display:block;border-radius:2px}
 .citat{background:#1E272A;color:#F4EFE6;text-align:center;padding:120px 0}
 .citat-bild{position:relative;height:620px;overflow:hidden;color:#FFFFFF}
@@ -503,24 +523,26 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 </div>
 <div class="lockelse">
 <div class="{{ bok.klass }}">
-<div class="bok-vagg"><div class="bok" onClick="{{ bok.nasta }}">
-<div class="bok-slut"><span class="skrift">Fortsättning följer …</span><p>Resten av decembernumret väntar på dig.</p><a href="#numret">Läs vidare <i aria-hidden="true">→</i></a></div>
+<div class="bok-vagg"><div class="bok">
+<div class="bok-fraga"><span class="label guld">Likör 43</span><span class="skrift">Vad är det du känner i glaset?</span></div>
 <div class="bok-kant" aria-hidden="true"></div>
-<div class="blad s4"><div class="fram bok-fraga"><span class="label guld">Priego de Córdoba</span><span class="skrift">Varför kallas den här lilla staden för ”vattenstaden”?</span><p>Svaret finns i tidningen</p></div><img class="bak" src="bilder/65beda72d69313c3914cf5d97970ec83.jpg" alt="Reportaget om likören med 43 ingredienser"></div>
-<div class="blad s3"><div class="fram bok-fraga"><span class="label guld">Spanien 2027</span><span class="skrift">När blir det mörkt mitt på ljusa dagen?</span><p>Svaret finns i tidningen</p></div><img class="bak" src="bilder/4b43215ef4c1363c5a7516f71cc5ddeb.jpg" alt="Reportaget om Priego de Córdoba"></div>
-<div class="blad s2"><div class="fram bok-fraga"><span class="label guld">Kastilien och León</span><span class="skrift">Varför heter det egentligen Kastilien?</span><p>Svaret finns i tidningen</p></div><img class="bak" src="bilder/4d8aa8420481ba9b228687391cbf3b92.jpg" alt="Reportaget om det du inte vill missa i Spanien 2027"></div>
+<div class="blad s4"><div class="fram bok-fraga"><span class="label guld">Priego de Córdoba</span><span class="skrift">Varför kallas Priego för ”vattenstaden”?</span></div><img class="bak" src="bilder/65beda72d69313c3914cf5d97970ec83.jpg" alt="Reportaget om likören med 43 ingredienser"></div>
+<div class="blad s3"><div class="fram bok-fraga"><span class="label guld">Spanien 2027</span><span class="skrift">När blir det mörkt mitt på ljusa dagen?</span></div><img class="bak" src="bilder/4b43215ef4c1363c5a7516f71cc5ddeb.jpg" alt="Reportaget om Priego de Córdoba"></div>
+<div class="blad s2"><div class="fram bok-fraga"><span class="label guld">Kastilien och León</span><span class="skrift">Varför heter det egentligen Kastilien?</span></div><img class="bak" src="bilder/4d8aa8420481ba9b228687391cbf3b92.jpg" alt="Reportaget om det du inte vill missa i Spanien 2027"></div>
 <div class="blad s1"><img class="fram" src="bilder/4beaea3af62c64852f1746e6d07e0fab.jpg" alt="Omslaget till Spanien Magasinet december 2026"><img class="bak" src="bilder/55fb54ed532387fb0af8f3ba36193e30.jpg" alt="Reportaget om Kastilien och León"></div>
 </div></div>
+<button type="button" class="bok-tryck" aria-label="Vänd blad" onClick="{{ bok.vidare }}"></button>
+<div class="bok-kop">
+<button type="button" class="kop kop-nu" onClick="{{ valjDigital }}"><b>Läs nu <i aria-hidden="true">→</i></b><small>195 kr per år</small></button>
+<button type="button" class="kop kop-hem" onClick="{{ valjTryck }}"><b>Hem i brevlådan</b><small>490 kr per år</small></button>
+</div>
 <div class="bok-knappar"><button type="button" aria-label="Föregående uppslag" onClick="{{ bok.forra }}">←</button><span aria-live="polite">{{ bok.text }}</span><button type="button" aria-label="Nästa uppslag" onClick="{{ bok.nasta }}">→</button></div>
 </div>
 <div class="lockelse-text">
 <p class="label" style="color: #D9BE7C">Tjuvkika i decembernumret</p>
 <h3 style="font-size: 40px; color: #FFFFFF">Nyfiken på svaren?</h3>
 <p style="color: rgba(255,255,255,.86); max-width: 46ch">Med digital prenumeration läser du hela numret direkt, och de åtta senaste numren. Eller få nästa nummer hem i brevlådan.</p>
-<div class="lockelse-val">
-<a href="#numret" class="btn btn-ljus">Läs nu, 195 kr per år</a>
-<a href="#numret" class="btn btn-linje-ljus">Hem i brevlådan, 490 kr</a>
-</div>
+<div class="lockelse-val"><button type="button" class="btn btn-linje-ljus" style="background: transparent; border: 0; cursor: pointer" onClick="{{ bok.vidare }}">{{ bok.knapp }}</button></div>
 </div>
 </div>
 </section>
@@ -1274,6 +1296,8 @@ class Component extends DCLogic {
       bok: {
         klass: 'bok-scen b' + s.blad,
         text: ['Klicka och tjuvkika', 'Kastilien och León', 'Spanien 2027', 'Priego de Córdoba', 'Likör 43'][s.blad],
+        knapp: ['Öppna tidningen', 'Nästa fråga', 'Nästa fråga', 'Nästa fråga', 'Börja om'][s.blad],
+        vidare: function () { self.setState({ blad: (self.state.blad + 1) % 5 }); },
         nasta: function () { self.setState({ blad: Math.min(4, self.state.blad + 1) }); },
         forra: function () { self.setState({ blad: Math.max(0, self.state.blad - 1) }); }
       },
