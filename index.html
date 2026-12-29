@@ -106,7 +106,11 @@ a{color:#1E272A}a:hover{color:#7A5C1E}
 .b0 .bok{transform:translateX(calc(var(--w)*-.5)) rotateX(7deg) rotateY(-26deg)}
 .b0 .bok-vagg:hover .bok{transform:translateX(calc(var(--w)*-.5)) rotateX(3deg) rotateY(-12deg) scale(1.03)}
 .blad{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
-.blad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.blad img,.bok-fraga{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.blad img{display:block}
+.bok-fraga{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:26px;text-align:center;background:linear-gradient(90deg,#E9E2D3,#FCFBF8 14%);color:#5F6968}
+.bok-fraga .skrift{font-size:35px;line-height:1.2;color:#A32232}
+.bok-fraga p{font-size:14px}
 .blad .fram{border-radius:1px 4px 4px 1px}.blad .bak{transform:rotateY(180deg);border-radius:4px 1px 1px 4px}
 .s1{transform:translateZ(4px)}.s2{transform:translateZ(3px)}.s3{transform:translateZ(2px)}.s4{transform:translateZ(1px)}
 .bok-scen:not(.b0) .s1{transform:translateZ(1px) rotateY(-180deg)}
@@ -124,7 +128,7 @@ a{color:#1E272A}a:hover{color:#7A5C1E}
 .bok-knappar button:focus-visible{outline:2px solid #D9BE7C;outline-offset:3px}
 @media (max-width:1180px){.lockelse{--w:220px;gap:40px;padding:44px 36px 34px}}
 @media (max-width:980px){.lockelse{--w:min(41vw,260px);grid-template-columns:1fr;justify-items:center;padding:36px 16px 34px}.lockelse-text{width:100%;padding:0 8px}}
-@media (max-width:640px){.bok-slut{padding:10px;gap:8px}.bok-slut .skrift{font-size:24px}.bok-slut p{font-size:13px;line-height:1.35}.bok-slut a{padding:9px 14px;font-size:14px}}
+@media (max-width:640px){.bok-slut,.bok-fraga{padding:10px;gap:9px}.bok-fraga .skrift{font-size:21px}.bok-fraga .label{font-size:9px}.bok-fraga p{font-size:12px}.bok-slut .skrift{font-size:24px}.bok-slut p{font-size:13px;line-height:1.35}.bok-slut a{padding:9px 14px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.bok-vagg{animation:none}.bok,.blad{transition:none}}
 .smal img{width:100%;height:220px;object-fit:cover;display:block;border-radius:2px}
 .citat{background:#1E272A;color:#F4EFE6;text-align:center;padding:120px 0}
@@ -502,16 +506,16 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <div class="bok-vagg"><div class="bok" onClick="{{ bok.nasta }}">
 <div class="bok-slut"><span class="skrift">Fortsättning följer …</span><p>Resten av decembernumret väntar på dig.</p><a href="#numret">Läs vidare <i aria-hidden="true">→</i></a></div>
 <div class="bok-kant" aria-hidden="true"></div>
-<div class="blad s4"><img class="fram" src="bilder/3fb8319a7d2e9def6127beac7c2b9cc8.jpg" alt="Sida ur reportaget om Priego de Córdoba"><img class="bak" src="bilder/65beda72d69313c3914cf5d97970ec83.jpg" alt="Reportaget om likören med 43 ingredienser"></div>
-<div class="blad s3"><img class="fram" src="bilder/ab1389e29dfb1248db5d0555eaa66faf.jpg" alt="Sida ur reportaget om Spanien 2027"><img class="bak" src="bilder/4b43215ef4c1363c5a7516f71cc5ddeb.jpg" alt="Reportaget om Priego de Córdoba"></div>
-<div class="blad s2"><img class="fram" src="bilder/e4577861fbf6c03415f90149983484c4.jpg" alt="Sida ur reportaget om Kastilien och León"><img class="bak" src="bilder/4d8aa8420481ba9b228687391cbf3b92.jpg" alt="Reportaget om det du inte vill missa i Spanien 2027"></div>
+<div class="blad s4"><div class="fram bok-fraga"><span class="label guld">Priego de Córdoba</span><span class="skrift">Varför kallas den här lilla staden för ”vattenstaden”?</span><p>Svaret finns i tidningen</p></div><img class="bak" src="bilder/65beda72d69313c3914cf5d97970ec83.jpg" alt="Reportaget om likören med 43 ingredienser"></div>
+<div class="blad s3"><div class="fram bok-fraga"><span class="label guld">Spanien 2027</span><span class="skrift">När blir det mörkt mitt på ljusa dagen?</span><p>Svaret finns i tidningen</p></div><img class="bak" src="bilder/4b43215ef4c1363c5a7516f71cc5ddeb.jpg" alt="Reportaget om Priego de Córdoba"></div>
+<div class="blad s2"><div class="fram bok-fraga"><span class="label guld">Kastilien och León</span><span class="skrift">Varför heter det egentligen Kastilien?</span><p>Svaret finns i tidningen</p></div><img class="bak" src="bilder/4d8aa8420481ba9b228687391cbf3b92.jpg" alt="Reportaget om det du inte vill missa i Spanien 2027"></div>
 <div class="blad s1"><img class="fram" src="bilder/4beaea3af62c64852f1746e6d07e0fab.jpg" alt="Omslaget till Spanien Magasinet december 2026"><img class="bak" src="bilder/55fb54ed532387fb0af8f3ba36193e30.jpg" alt="Reportaget om Kastilien och León"></div>
 </div></div>
 <div class="bok-knappar"><button type="button" aria-label="Föregående uppslag" onClick="{{ bok.forra }}">←</button><span aria-live="polite">{{ bok.text }}</span><button type="button" aria-label="Nästa uppslag" onClick="{{ bok.nasta }}">→</button></div>
 </div>
 <div class="lockelse-text">
-<p class="label" style="color: #D9BE7C">Bläddra i decembernumret</p>
-<h3 style="font-size: 40px; color: #FFFFFF">Det här är bara smakbiten</h3>
+<p class="label" style="color: #D9BE7C">Tjuvkika i decembernumret</p>
+<h3 style="font-size: 40px; color: #FFFFFF">Nyfiken på svaren?</h3>
 <p style="color: rgba(255,255,255,.86); max-width: 46ch">Med digital prenumeration läser du hela numret direkt, och de åtta senaste numren. Eller få nästa nummer hem i brevlådan.</p>
 <div class="lockelse-val">
 <a href="#numret" class="btn btn-ljus">Läs nu, 195 kr per år</a>
@@ -1269,7 +1273,7 @@ class Component extends DCLogic {
       pk: { digital: s.plan === 'digital' ? 'plan vald' : 'plan', tryck: s.plan === 'tryck' ? 'plan vald' : 'plan', digitalVald: s.plan === 'digital', tryckVald: s.plan === 'tryck' },
       bok: {
         klass: 'bok-scen b' + s.blad,
-        text: ['Klicka och bläddra', 'Kastilien och León', 'Spanien 2027', 'Priego de Córdoba', 'Likör 43'][s.blad],
+        text: ['Klicka och tjuvkika', 'Kastilien och León', 'Spanien 2027', 'Priego de Córdoba', 'Likör 43'][s.blad],
         nasta: function () { self.setState({ blad: Math.min(4, self.state.blad + 1) }); },
         forra: function () { self.setState({ blad: Math.max(0, self.state.blad - 1) }); }
       },
