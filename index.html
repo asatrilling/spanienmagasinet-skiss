@@ -85,6 +85,11 @@ a{color:#1E272A}a:hover{color:#7A5C1E}
 .smala{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}
 .smal{display:flex;flex-direction:column;gap:12px;padding-top:18px;border-top:2px solid var(--ink);text-decoration:none;color:var(--ink)}
 .smal:hover h3{color:var(--hav)}
+.smala{row-gap:52px}
+.lockelse{display:grid;grid-template-columns:150px 1fr auto;gap:44px;align-items:center;margin-top:64px;padding:36px 44px;background:#1E3A44;border-radius:4px}
+.lockelse>img{width:150px;display:block;box-shadow:0 18px 34px -14px rgba(0,0,0,.6);transform:rotate(-3deg)}
+.lockelse>div{display:flex;flex-direction:column;gap:12px}
+@media (max-width:980px){.lockelse{grid-template-columns:1fr;gap:26px;padding:32px 24px}.lockelse>img{width:130px}}
 .smal img{width:100%;height:220px;object-fit:cover;display:block;border-radius:2px}
 .citat{background:#1E272A;color:#F4EFE6;text-align:center;padding:120px 0}
 .citat-bild{position:relative;height:620px;overflow:hidden;color:#FFFFFF}
@@ -195,7 +200,7 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 .massa-datum b{font-family:'Bodoni Moda',serif;font-weight:500;font-size:38px;line-height:1}.massa-datum span{font-size:13px;letter-spacing:.08em}
 .massa-text{padding:48px 44px;display:flex;flex-direction:column;justify-content:center;gap:18px}
 .massa-fakta{margin:0;display:grid;gap:8px;font-size:16px}.massa-fakta div{display:grid;grid-template-columns:84px 1fr;gap:12px}.massa-fakta dt{color:#7F6224;font-weight:500}.massa-fakta dd{margin:0}
-.partner-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.partner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .partner{height:96px;border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;color:var(--mute);font-size:13px;letter-spacing:.08em}
 .fot{background:#1E272A;color:#CFC9BE;font-size:15px}
 .fot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
@@ -211,7 +216,7 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 .massa{grid-template-columns:1fr}.massa-bild{min-height:260px}.massa-text{padding:36px 24px}
 .format-grid{grid-template-columns:1fr 1fr}
 .siffror{grid-template-columns:1fr 1fr}.siffror > :first-child{grid-column:1/-1}
-.partner-grid{grid-template-columns:repeat(2,1fr)}
+.partner-grid{grid-template-columns:repeat(2,1fr)}.partner-grid>a:last-child:nth-child(odd){grid-column:1/-1}
 .fot-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
@@ -410,7 +415,7 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <p style="max-width: 52ch; font-weight: 300; font-size: 19px; color: rgba(255,255,255,.92)">Ett magasin om ljuset, havet, smakerna och människorna.<br>Fyra nummer om året, att läsa långsamt.</p>
 <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 10px">
 <span class="btn btn-ljus">Prenumerera från 195 kr</span>
-<span class="label" style="color: rgba(255,255,255,.85)">Nytt nummer i december</span>
+<span class="label" style="color: rgba(255,255,255,.85)">Decembernumret är ute nu</span>
 </div>
 </div>
 </a>
@@ -419,28 +424,43 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <section class="wrap" id="senaste" style="padding-top: 110px; padding-bottom: 64px">
 <div class="sek-huvud">
 <div style="display: flex; flex-direction: column; gap: 10px"><p class="label guld">December 2026</p><h2 style="font-size: 50px">I senaste numret</h2></div>
-<a href="#numret" class="lank">Få nästa nummer hem</a>
+<a href="#numret" class="lank">Prenumerera och läs allt</a>
 </div>
 <div class="reportage">
-<a href="#" class="rep">
+<a href="#numret" class="rep">
 <div class="bild" style="aspect-ratio: 4/3"><img src="bilder/1188d42fb670069fe29147a7451aec3e.jpg" alt="Den romerska akvedukten i Segovia mot en blå himmel"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div>
 <div class="rad"><span class="label guld">Resor</span><span class="label">Av Felicia Sundblad</span></div>
 <h3 style="font-size: 38px">Kastilien och León, Spaniens historiska vagga</h3>
 <p style="max-width: 52ch">För historieälskaren är ett besök i Spaniens inland ett måste. Regionen lockar med medeltida monument, flera världsarv och några av landets främsta vinområden.</p>
-<span class="vidare">Läs reportaget <i aria-hidden="true">→</i></span>
+<span class="vidare">Läs hela i tidningen <i aria-hidden="true">→</i></span>
 </a>
-<a href="#" class="rep">
+<a href="#numret" class="rep">
 <div class="bild" style="aspect-ratio: 4/4.3"><img src="bilder/04916930d69f70f3eba68eca5e76f0c8.jpg" alt="Total solförmörkelse mot en svart himmel"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div>
 <div class="rad"><span class="label guld">Res &amp; upplev</span><span class="label">Av Felicia Sundblad</span></div>
 <h3 style="font-size: 34px">Det vill du inte missa i Spanien 2027</h3>
 <p>En total solförmörkelse, Champions League-finalen i Madrid och världsstjärnor på scen. 2027 blir ett ovanligt händelserikt år i Spanien.</p>
-<span class="vidare">Läs reportaget <i aria-hidden="true">→</i></span>
+<span class="vidare">Läs hela i tidningen <i aria-hidden="true">→</i></span>
 </a>
 </div>
 <div class="smala">
-<a href="#" class="smal"><div class="ram"><img src="bilder/26a68ce2b1f93b41ecb44f3557780e70.jpg" alt="Vitkalkade hus med röda pelargoner i Priego de Córdoba"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label guld">Reslust</span><h3 style="font-size: 24px">Priego de Córdoba, skönheten med flytande guld</h3><span class="vidare">Läs reportaget <i aria-hidden="true">→</i></span></a>
-<a href="#" class="smal"><div class="ram"><img src="bilder/028a1403c5478ad732364f64e4b0fa83.jpg" alt="En flaska Licor 43 och ett glas likör"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label guld">Mat &amp; dryck</span><h3 style="font-size: 24px">Likören med 43 ingredienser</h3><span class="vidare">Läs reportaget <i aria-hidden="true">→</i></span></a>
+<a href="#numret" class="smal"><div class="ram"><img src="bilder/14d4b6256eccb99a78160c9fecdb16c3.jpg" alt="Ett finger på väg mot bilens varningsblinkers"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label guld">Trafik</span><h3 style="font-size: 24px">Den magiska knappen i din bil</h3><p style="color: #5F6968; font-size: 16px">I Sverige betyder den ”hjälp”. I Spanien betyder samma knapp något helt annat …</p><span class="vidare">Läs hela i tidningen <i aria-hidden="true">→</i></span></a>
+<a href="#numret" class="smal"><div class="ram"><img src="bilder/8852cb6be3d423dcabb3ba2dd017f116.jpg" alt="Kvinna i röd kavaj håller upp händerna och tackar nej"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label guld">Lär dig spanska</span><h3 style="font-size: 24px">Konsten att säga ”nej”, utan att säga ”nej”</h3><p style="color: #5F6968; font-size: 16px">Ett kort och bestämt nej kan uppfattas som alltför direkt i Spanien. Som tur är finns det ett litet uttryck som räddar dig …</p><span class="vidare">Läs hela i tidningen <i aria-hidden="true">→</i></span></a>
+<a href="#numret" class="smal"><div class="ram"><img src="bilder/028a1403c5478ad732364f64e4b0fa83.jpg" alt="En flaska Licor 43 och ett glas likör"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label guld">Mat &amp; dryck</span><h3 style="font-size: 24px">Likören med 43 ingredienser</h3><p style="color: #5F6968; font-size: 16px">Vanilj, apelsin, citrus och medelhavsörter. Resten av de 43 ingredienserna? Det är en längre historia …</p><span class="vidare">Läs hela i tidningen <i aria-hidden="true">→</i></span></a>
+<a href="#numret" class="smal"><div class="ram"><img src="bilder/26a68ce2b1f93b41ecb44f3557780e70.jpg" alt="Vitkalkade hus med röda pelargoner i Priego de Córdoba"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label guld">Reslust</span><h3 style="font-size: 24px">Priego de Córdoba, skönheten med flytande guld</h3><p style="color: #5F6968; font-size: 16px">Vitkalkade hus, pelargoner och olivlundar så långt ögat når. Följ med in i den äldsta delen, Barrio de la Villa …</p><span class="vidare">Läs hela i tidningen <i aria-hidden="true">→</i></span></a>
+<a href="#numret" class="smal"><div class="ram"><img src="bilder/74c01b5bd323371c8216f08f98d1ef86.jpg" alt="Fyra personer samtalar vid en olivlund under blå himmel"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label guld">Mat &amp; dryck</span><h3 style="font-size: 24px">Betrakta, dofta och smaka</h3><p style="color: #5F6968; font-size: 16px">Att prova olivolja påminner mycket om en vinprovning. ”Dofta, vad känner du?” frågar Paqui …</p><span class="vidare">Läs hela i tidningen <i aria-hidden="true">→</i></span></a>
 <a href="#" class="smal"><div class="ram"><img src="bilder/bba5febb0a3daf6dc3ed3bae8801f4be.jpg" alt="Vita villor bland grönskan ovanför en badvik"><span class="annonsbricka">Annonsreportage</span><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label">I samarbete med {{ ann.maklare }}</span><h3 style="font-size: 24px">Så hittade de sitt hem vid Medelhavet</h3><span class="vidare">Läs annonsreportaget <i aria-hidden="true">→</i></span></a>
+</div>
+<div class="lockelse">
+<img src="bilder/4beaea3af62c64852f1746e6d07e0fab.jpg" alt="Omslaget till Spanien Magasinet december 2026">
+<div>
+<p class="label" style="color: #D9BE7C">Det här var bara smakbiten</p>
+<h3 style="font-size: 34px; color: #FFFFFF">Läs hela decembernumret redan i dag</h3>
+<p style="color: rgba(255,255,255,.86); max-width: 50ch">Med digital prenumeration får du tillgång direkt, och kan läsa de åtta senaste numren. Eller få nästa nummer hem i brevlådan.</p>
+</div>
+<div class="lockelse-val">
+<a href="#numret" class="btn btn-ljus">Läs nu, 195 kr per år</a>
+<a href="#numret" class="btn btn-linje-ljus">Hem i brevlådan, 490 kr</a>
+</div>
 </div>
 </section>
 
@@ -767,7 +787,7 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <a href="#annonsera" class="lank">Bli partner</a>
 </div>
 <div class="partner-grid">
-<sc-for list="{{ ann.partner }}" as="pt" hint-placeholder-count="8"><a href="{{ pt.url }}" target="_blank" rel="noopener" class="partner" style="flex-direction: column; gap: 4px; text-decoration: none"><b style="font-weight: 500; color: #1E272A">{{ pt.label }}</b><sc-if value="{{ pt.harNamn }}" hint-placeholder-val="{{ false }}"><span style="{{ pt.stil }}">{{ pt.namn }}</span></sc-if></a></sc-for>
+<sc-for list="{{ ann.partner }}" as="pt" hint-placeholder-count="9"><a href="{{ pt.url }}" target="_blank" rel="noopener" class="partner" style="flex-direction: column; gap: 4px; text-decoration: none"><b style="font-weight: 500; color: #1E272A">{{ pt.label }}</b><sc-if value="{{ pt.harNamn }}" hint-placeholder-val="{{ false }}"><span style="{{ pt.stil }}">{{ pt.namn }}</span></sc-if></a></sc-for>
 </div>
 </section>
 
@@ -1023,7 +1043,8 @@ var ANN = (function () {
     { label: 'Skatt & juridik', url: 'https://www.gonvelkamph.net', harNamn: true, namn: 'Gonvel & Kamph', stil: egen },
     { label: 'Advokat', url: 'https://www.advokatnordgren.com', harNamn: true, namn: 'Advokatfirman Nordgren', stil: egen },
     { label: 'Mat & restaurang', url: 'https://www.svenskamagasinet.es/restaurangguiden', harNamn: true, namn: 'Restaurangguiden', stil: egen },
-    { label: 'Hälsa · Fredrik Paulún', url: 'https://www.astrea-longevity.se', harNamn: true, namn: 'Astrea Longevity', stil: egen }
+    { label: 'Hälsa · Fredrik Paulún', url: 'https://www.astrea-longevity.se', harNamn: true, namn: 'Astrea Longevity', stil: egen },
+    { label: 'Hus & trädgård', url: 'https://northproperty.es', harNamn: true, namn: 'North Property Care', stil: egen }
   ];
   if (k) a.partner[k.ruta] = { label: k.rutaNamn, url: k.url, harBild: false, harNamn: true, namn: k.namn, stil: egen };
   return a;
