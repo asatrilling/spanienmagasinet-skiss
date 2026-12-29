@@ -86,10 +86,46 @@ a{color:#1E272A}a:hover{color:#7A5C1E}
 .smal{display:flex;flex-direction:column;gap:12px;padding-top:18px;border-top:2px solid var(--ink);text-decoration:none;color:var(--ink)}
 .smal:hover h3{color:var(--hav)}
 .smala{row-gap:52px}
-.lockelse{display:grid;grid-template-columns:150px 1fr auto;gap:44px;align-items:center;margin-top:64px;padding:36px 44px;background:#1E3A44;border-radius:4px}
-.lockelse>img{width:150px;display:block;box-shadow:0 18px 34px -14px rgba(0,0,0,.6);transform:rotate(-3deg)}
-.lockelse>div{display:flex;flex-direction:column;gap:12px}
-@media (max-width:980px){.lockelse{grid-template-columns:1fr;gap:26px;padding:32px 24px}.lockelse>img{width:130px}}
+.justnu{margin-top:64px;padding-top:26px;border-top:2px solid var(--ink)}
+.justnu-topp{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:26px}
+.justnu-rad{display:grid;grid-template-columns:repeat(4,1fr)}
+.just{display:flex;flex-direction:column;gap:9px;padding:2px 24px;border-left:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.just:first-child{padding-left:0;border-left:0}.just:last-child{padding-right:0}
+.just p{font-size:15.5px;line-height:1.6;color:#5F6968}
+.just:hover h3,.just:focus-visible h3{color:var(--hav)}
+@media (max-width:980px){.justnu-rad{grid-template-columns:1fr 1fr;gap:30px 28px}.just,.just:first-child,.just:last-child{padding:0;border:0}}
+@media (max-width:600px){.justnu-rad{grid-template-columns:1fr;gap:0}.just,.just:first-child,.just:last-child{padding:18px 0;border-top:1px solid var(--line)}}
+.lockelse{--w:264px;display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center;margin-top:64px;padding:56px 56px 40px;background:radial-gradient(circle at 28% 40%,#2F5563,#1E3A44 62%);border-radius:4px;overflow:hidden}
+.lockelse-text,.lockelse-val{display:flex;flex-direction:column;gap:16px}
+.lockelse-val{gap:12px;align-items:flex-start;margin-top:8px}
+.bok-scen{width:calc(var(--w)*2);perspective:1700px}
+.bok-vagg{transform-style:preserve-3d;animation:bokvagg 7s ease-in-out infinite alternate}
+.bok-scen:not(.b0) .bok-vagg{animation:none}
+@keyframes bokvagg{from{transform:rotateY(-6deg) rotateX(2deg)}to{transform:rotateY(9deg) rotateX(-1deg)}}
+.bok{position:relative;width:var(--w);aspect-ratio:600/848;margin-left:var(--w);transform-style:preserve-3d;cursor:pointer;transform:rotateX(9deg);transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
+.b0 .bok{transform:translateX(calc(var(--w)*-.5)) rotateX(7deg) rotateY(-26deg)}
+.b0 .bok-vagg:hover .bok{transform:translateX(calc(var(--w)*-.5)) rotateX(3deg) rotateY(-12deg) scale(1.03)}
+.blad{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
+.blad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.blad .fram{border-radius:1px 4px 4px 1px}.blad .bak{transform:rotateY(180deg);border-radius:4px 1px 1px 4px}
+.s1{transform:translateZ(4px)}.s2{transform:translateZ(3px)}.s3{transform:translateZ(2px)}.s4{transform:translateZ(1px)}
+.bok-scen:not(.b0) .s1{transform:translateZ(1px) rotateY(-180deg)}
+.b2 .s2,.b3 .s2,.b4 .s2{transform:translateZ(2px) rotateY(-180deg)}
+.b3 .s3,.b4 .s3{transform:translateZ(3px) rotateY(-180deg)}
+.b4 .s4{transform:translateZ(4px) rotateY(-180deg)}
+.bok-kant{position:absolute;top:2px;bottom:2px;right:-6px;width:12px;transform:translateZ(-6px) rotateY(90deg);background:repeating-linear-gradient(90deg,#FFFFFF 0 1px,#CFC8BB 1px 2px)}
+.bok-slut{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px;background:#FCFBF8;color:#1E272A;border-radius:1px 4px 4px 1px;text-align:center;align-items:center}
+.bok-slut .skrift{font-size:36px;line-height:1.15;color:#A32232}
+.bok-slut a{padding:12px 22px;border-radius:999px;background:#8C6D28;color:#FFFFFF;text-decoration:none;font-weight:500}
+.bok-knappar{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:30px;color:rgba(255,255,255,.86);font-size:15px}
+.bok-knappar span{min-width:150px;text-align:center}
+.bok-knappar button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:transparent;color:#FFFFFF;font-size:19px;cursor:pointer}
+.bok-knappar button:hover{background:rgba(255,255,255,.14)}
+.bok-knappar button:focus-visible{outline:2px solid #D9BE7C;outline-offset:3px}
+@media (max-width:1180px){.lockelse{--w:220px;gap:40px;padding:44px 36px 34px}}
+@media (max-width:980px){.lockelse{--w:min(41vw,260px);grid-template-columns:1fr;justify-items:center;padding:36px 16px 34px}.lockelse-text{width:100%;padding:0 8px}}
+@media (max-width:640px){.bok-slut{padding:10px;gap:8px}.bok-slut .skrift{font-size:24px}.bok-slut p{font-size:13px;line-height:1.35}.bok-slut a{padding:9px 14px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.bok-vagg{animation:none}.bok,.blad{transition:none}}
 .smal img{width:100%;height:220px;object-fit:cover;display:block;border-radius:2px}
 .citat{background:#1E272A;color:#F4EFE6;text-align:center;padding:120px 0}
 .citat-bild{position:relative;height:620px;overflow:hidden;color:#FFFFFF}
@@ -452,16 +488,35 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 <a href="#numret" class="smal"><div class="ram"><img src="bilder/74c01b5bd323371c8216f08f98d1ef86.jpg" alt="Fyra personer samtalar vid en olivlund under blå himmel"><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label guld">Mat &amp; dryck</span><h3 style="font-size: 24px">Betrakta, dofta och smaka</h3><p style="color: #5F6968; font-size: 16px">Att prova olivolja påminner mycket om en vinprovning. ”Dofta, vad känner du?” frågar Paqui …</p><span class="vidare">Läs hela i tidningen <i aria-hidden="true">→</i></span></a>
 <a href="#" class="smal"><div class="ram"><img src="bilder/bba5febb0a3daf6dc3ed3bae8801f4be.jpg" alt="Vita villor bland grönskan ovanför en badvik"><span class="annonsbricka">Annonsreportage</span><span class="las" aria-hidden="true"><svg class="las-tilde" viewBox="0 0 100 44"><path d="M9 34C13 12 32 6 49 19S82 33 91 9" fill="none" stroke="#DE2B36" stroke-width="17" stroke-linecap="butt" stroke-linejoin="round"></path></svg></span></div><span class="label">I samarbete med {{ ann.maklare }}</span><h3 style="font-size: 24px">Så hittade de sitt hem vid Medelhavet</h3><span class="vidare">Läs annonsreportaget <i aria-hidden="true">→</i></span></a>
 </div>
-<div class="lockelse">
-<img src="bilder/4beaea3af62c64852f1746e6d07e0fab.jpg" alt="Omslaget till Spanien Magasinet december 2026">
-<div>
-<p class="label" style="color: #D9BE7C">Det här var bara smakbiten</p>
-<h3 style="font-size: 34px; color: #FFFFFF">Läs hela decembernumret redan i dag</h3>
-<p style="color: rgba(255,255,255,.86); max-width: 50ch">Med digital prenumeration får du tillgång direkt, och kan läsa de åtta senaste numren. Eller få nästa nummer hem i brevlådan.</p>
+<div class="justnu">
+<div class="justnu-topp"><h3 style="font-size: 32px">Spanien just nu</h3><span class="label">Nyheter ur decembernumret</span></div>
+<div class="justnu-rad">
+<a href="#numret" class="just"><span class="label guld">Vardag</span><h3 style="font-size: 21px">Ny pantlag i Spanien</h3><p>En läsk för 2 euro kan bli 2,10 i kassan. Så får du tillbaka pengarna …</p></a>
+<a href="#numret" class="just"><span class="label guld">Trafik</span><h3 style="font-size: 21px">Böterna i Málagas miljözon stoppas</h3><p>En dom satte stopp i oktober. Vad händer med de 46&nbsp;000 böter som redan har delats ut?</p></a>
+<a href="#numret" class="just"><span class="label guld">Bil</span><h3 style="font-size: 21px">Elbilarna tar fart</h3><p>Var tredje bil som såldes i Spanien i september var laddbar. Och nu kommer de billiga modellerna …</p></a>
+<a href="#numret" class="just"><span class="label guld">Trygghet</span><h3 style="font-size: 21px">Om något händer i Spanien</h3><p>Ambassadör Per-Arne Hjelmborn om vad som är A och O i en krissituation …</p></a>
 </div>
+</div>
+<div class="lockelse">
+<div class="{{ bok.klass }}">
+<div class="bok-vagg"><div class="bok" onClick="{{ bok.nasta }}">
+<div class="bok-slut"><span class="skrift">Fortsättning följer …</span><p>Resten av decembernumret väntar på dig.</p><a href="#numret">Läs vidare <i aria-hidden="true">→</i></a></div>
+<div class="bok-kant" aria-hidden="true"></div>
+<div class="blad s4"><img class="fram" src="bilder/3fb8319a7d2e9def6127beac7c2b9cc8.jpg" alt="Sida ur reportaget om Priego de Córdoba"><img class="bak" src="bilder/65beda72d69313c3914cf5d97970ec83.jpg" alt="Reportaget om likören med 43 ingredienser"></div>
+<div class="blad s3"><img class="fram" src="bilder/ab1389e29dfb1248db5d0555eaa66faf.jpg" alt="Sida ur reportaget om Spanien 2027"><img class="bak" src="bilder/4b43215ef4c1363c5a7516f71cc5ddeb.jpg" alt="Reportaget om Priego de Córdoba"></div>
+<div class="blad s2"><img class="fram" src="bilder/e4577861fbf6c03415f90149983484c4.jpg" alt="Sida ur reportaget om Kastilien och León"><img class="bak" src="bilder/4d8aa8420481ba9b228687391cbf3b92.jpg" alt="Reportaget om det du inte vill missa i Spanien 2027"></div>
+<div class="blad s1"><img class="fram" src="bilder/4beaea3af62c64852f1746e6d07e0fab.jpg" alt="Omslaget till Spanien Magasinet december 2026"><img class="bak" src="bilder/55fb54ed532387fb0af8f3ba36193e30.jpg" alt="Reportaget om Kastilien och León"></div>
+</div></div>
+<div class="bok-knappar"><button type="button" aria-label="Föregående uppslag" onClick="{{ bok.forra }}">←</button><span aria-live="polite">{{ bok.text }}</span><button type="button" aria-label="Nästa uppslag" onClick="{{ bok.nasta }}">→</button></div>
+</div>
+<div class="lockelse-text">
+<p class="label" style="color: #D9BE7C">Bläddra i decembernumret</p>
+<h3 style="font-size: 40px; color: #FFFFFF">Det här är bara smakbiten</h3>
+<p style="color: rgba(255,255,255,.86); max-width: 46ch">Med digital prenumeration läser du hela numret direkt, och de åtta senaste numren. Eller få nästa nummer hem i brevlådan.</p>
 <div class="lockelse-val">
 <a href="#numret" class="btn btn-ljus">Läs nu, 195 kr per år</a>
 <a href="#numret" class="btn btn-linje-ljus">Hem i brevlådan, 490 kr</a>
+</div>
 </div>
 </div>
 </section>
@@ -1089,7 +1144,7 @@ function kr(n) { return Math.round(n).toLocaleString('sv-SE') + ' kr'; }
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { oppen: false, steg: 1, fmt: 'helsida', per: [], prod: false, fil: '', bet: 'kort', fel: '', nr: '',
+    this.state = { blad: 0, oppen: false, steg: 1, fmt: 'helsida', per: [], prod: false, fil: '', bet: 'kort', fel: '', nr: '',
       f: { ftg: '', org: '', namn: '', tel: '', epost: '', lank: '' },
       bo: {}, hjKat: 'Alla', mkEpost: '', mkBudget: '', mkOk: false, mkKlar: false, mkFel: '', rsResa: 'Golfvecka på Costa del Sol', rsEpost: '', rsKlar: false, rsFel: '', vbEpost: '', vbKlar: false, vbFel: '', chattText: '', skriver: false, antalFragor: 0, meddelanden: [{ fran: 'lola', text: '¡Hola! Jag är Marisol, Spanien Magasinets AI-värd. Vad drömmer du om, en resa, en vinter i solen eller att flytta för gott?' }], plan: '', kSteg: 1, kBet: 'kort', kFel: '', kMetod: '', k: { namn: '', epost: '', adress: '', postnr: '', ort: '' } };
   }
@@ -1212,6 +1267,12 @@ class Component extends DCLogic {
       bak: function () { self.setState({ steg: Math.max(1, self.state.steg - 1), fel: '' }); },
       stang: function () { self.setState({ oppen: false }); },
       pk: { digital: s.plan === 'digital' ? 'plan vald' : 'plan', tryck: s.plan === 'tryck' ? 'plan vald' : 'plan', digitalVald: s.plan === 'digital', tryckVald: s.plan === 'tryck' },
+      bok: {
+        klass: 'bok-scen b' + s.blad,
+        text: ['Klicka och bläddra', 'Kastilien och León', 'Spanien 2027', 'Priego de Córdoba', 'Likör 43'][s.blad],
+        nasta: function () { self.setState({ blad: Math.min(4, self.state.blad + 1) }); },
+        forra: function () { self.setState({ blad: Math.max(0, self.state.blad - 1) }); }
+      },
       valjDigital: function () { self.oppnaKassa('digital'); },
       valjTryck: function () { self.oppnaKassa('tryck'); },
       kassaOppen: !!s.plan,
