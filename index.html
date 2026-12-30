@@ -1089,8 +1089,7 @@ var HJALP = [
   { kat: 'Skatt & pension', namn: 'Gonvel & Kamph', hjalper: 'Skattejurister för pension, deklaration och bostad i två länder, så att du inte betalar dubbelt.', ikon: 'M19 5L5 19M4 6.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M15 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0' },
   { kat: 'Mäklare', namn: 'Homes4sale', hjalper: 'Tidningens egen mäklare, med bostäder vid kusten och hjälp hela vägen till nycklarna.', ikon: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6' },
   { kat: 'Mäklare', namn: 'Svensk Fastighetsförmedling', hjalper: 'Bostäder i Spanien och en svensk mäklare med dig från första visning till kontrakt.', ikon: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6' },
-  { kat: 'Flytt', namn: 'Motala Sjöstads Europaflytt', hjalper: 'Bohaget packat, fraktat och uppburet, från dörren hemma till dörren i Spanien.', ikon: 'M2 6h11v10H2zM13 10h4l4 4v2h-8M4 17.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 17.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0' },
-  { kat: 'Djur', namn: 'Dogman', hjalper: 'Allt för hunden i San Pedro och Fuengirola, när ni har flyttat ner tillsammans.', ikon: 'M4.2 11a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M16.2 11a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M7.7 6.5a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M12.7 6.5a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M12 13c-3 0-5.5 3.5-5.5 5.5 0 1.6 1.4 2.3 2.8 1.8 1-.4 1.8-.6 2.7-.6s1.7.2 2.7.6c1.4.5 2.8-.2 2.8-1.8 0-2-2.5-5.5-5.5-5.5z' }
+  { kat: 'Flytt', namn: 'Motala Sjöstads Europaflytt', hjalper: 'Bohaget packat, fraktat och uppburet, från dörren hemma till dörren i Spanien.', ikon: 'M2 6h11v10H2zM13 10h4l4 4v2h-8M4 17.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 17.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0' }
 ];
 
 var BILD = { golf: 'bilder/ab0664fd12f2177fc032c10690e378aa.jpg', villa: 'bilder/bba5febb0a3daf6dc3ed3bae8801f4be.jpg', hund: 'bilder/818f3f824268032466240828d90cbd9e.jpg', by: 'bilder/a9171f6e8a0397d7f0f79224978b0794.jpg', kvall: 'bilder/101bcba1642b6b899caf98f2956bfccf.jpg', strand: 'bilder/5c75bfd957bb7477db75bb5bff24cf6e.jpg', hus: 'bilder/6ebb6d25ebe3ac6a231110544eba4144.jpg' };
@@ -1143,7 +1142,9 @@ var ANN = (function () {
   return a;
 })();
 var HJALP_KOPPLING = { maklare: 'Mäklare', vet: 'Djur', skatt: 'Skatt & pension' };
-var HJALP_KAT = ['Alla', 'Advokat', 'Skatt & pension', 'Mäklare', 'Flytt', 'Djur'];
+var HJALP_KAT = ['Alla', 'Advokat', 'Skatt & pension', 'Mäklare', 'Flytt'];
+/* Djur visas bara i förhandsvisningen för en veterinärkund */
+if (KUND && KUND.typ === 'vet') { HJALP_KAT.push('Djur'); HJALP.push({ kat: 'Djur', namn: KUND.namn, hjalper: '', ikon: 'M4.2 11a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M16.2 11a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M7.7 6.5a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M12.7 6.5a1.8 2.2 0 1 0 3.6 0a1.8 2.2 0 1 0-3.6 0M12 13c-3 0-5.5 3.5-5.5 5.5 0 1.6 1.4 2.3 2.8 1.8 1-.4 1.8-.6 2.7-.6s1.7.2 2.7.6c1.4.5 2.8-.2 2.8-1.8 0-2-2.5-5.5-5.5-5.5z' }); }
 var HJALP_V = (function () { var kat = KUND ? HJALP_KOPPLING[KUND.typ] : null, ersatt = false; return HJALP.filter(function (h) { if (h.kat !== kat) return true; if (ersatt) return false; ersatt = true; return true; }).map(function (h) { return h.kat === kat ? Object.assign({}, h, { namn: KUND.namn }) : h; }); })();
 var MK_BUDGET = ['Under 2 milj kr', '2–4 milj kr', 'Över 4 milj kr'];
 var LOLA = [
