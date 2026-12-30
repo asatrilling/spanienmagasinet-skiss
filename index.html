@@ -236,10 +236,9 @@ a{color:#1E272A}a:hover{color:#7A5C1E}
 .hej{grid-template-columns:1fr 1.1fr}
 .lasare{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .lasare figure{margin:0;display:flex;flex-direction:column;gap:16px;padding-top:22px;border-top:1px solid var(--guld)}
-.gava{background:#F6DFA9;color:#1E272A}
-.gava-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.gava-grid img{width:100%;max-width:520px;justify-self:center;border-radius:2px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
 .numret{background:var(--sand)}
+.ge-kort{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:20px 22px;border-radius:4px;background:#F6DFA9;scroll-margin-top:24px}
+.ge-kort>div{flex:1 1 240px}
 .numret-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
 .omslag{position:relative;width:100%;max-width:620px;margin-inline:auto;aspect-ratio:1/0.82;align-self:start}
 .omslag img{position:absolute;width:52%;border-radius:2px;box-shadow:0 30px 50px -28px rgba(0,0,0,.55);transition:transform .5s}
@@ -274,7 +273,7 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 @media (prefers-reduced-motion: reduce){.hero img{animation:none}}
 @media (max-width:1000px){
 .vanster,.hoger .in{display:none}
-.reportage,.hej,.gava-grid,.numret-grid{grid-template-columns:1fr;gap:44px}
+.reportage,.hej,.numret-grid{grid-template-columns:1fr;gap:44px}
 .smala,.lasare{grid-template-columns:1fr}
 .tema{width:240px;height:330px}
 .billboard{min-height:500px}.billboard::after{background:linear-gradient(0deg,rgba(10,26,20,.88),rgba(10,26,20,.62) 60%,rgba(10,26,20,.12))}.bb-text{padding:32px 24px;justify-content:flex-end}.bb-namn{font-size:42px}.bb-rubrik{font-size:22px}
@@ -343,17 +342,6 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 .hund-bild{width:250px;height:250px;border-radius:50%;object-fit:cover;padding:7px;background:#FCFBF8;border:1px solid #C9A227;box-shadow:0 24px 48px -26px rgba(30,39,42,.55);transition:transform .4s}
 .steg.husdjur:hover .hund-bild{transform:rotate(-4deg) scale(1.03)}
 @media (max-width:1000px){.hund-sida{align-items:flex-start}}
-.gava{position:relative;overflow:hidden}
-.gava-grid{position:relative;z-index:1}
-.gava-bilder{position:relative;width:100%;max-width:520px;aspect-ratio:1/.98;justify-self:center}
-.gava-grid .gava-bilder img{position:absolute;width:58%;max-width:none;border-radius:3px;box-shadow:0 30px 50px -22px rgba(70,40,5,.6)}
-.gava-bilder .g1{right:2%;top:2%;transform:rotate(7deg)}
-.gava-bilder .g2{left:3%;top:9%;transform:rotate(-5deg)}
-.gava-lapp{position:absolute;right:0;bottom:3%;width:216px;padding:20px 20px 20px 46px;background:#FFFFFF;color:#1E272A;border-radius:6px;transform:rotate(-4deg);box-shadow:0 20px 34px -16px rgba(70,40,5,.55);display:flex;flex-direction:column;gap:2px}
-.gava-lapp::before{content:"";position:absolute;left:16px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#F6DFA9;box-shadow:inset 0 2px 3px rgba(70,40,5,.35)}
-.gava-tillf{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-.gava-tillf li{padding:7px 16px;border:1px solid rgba(30,39,42,.35);border-radius:999px;font-size:15px}
-@media (max-width:480px){.gava-lapp{width:182px;padding:14px 14px 14px 40px}}
 
 .lola-sek{background:linear-gradient(180deg,#FCFBF8,#F2EDE4)}
 .lola-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center}
@@ -780,30 +768,11 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 
 <section class="citat">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
-<p class="label" style="color: #D9BE7C">Det säger våra läsare</p>
+<div><h2 style="font-size: 44px">Det säger våra läsare</h2><p style="color: #B9B4A8; font-size: 15px; margin-top: 12px">[Förslag på citat. Byts mot riktiga läsares ord innan sidan öppnas.]</p></div>
 <div class="lasare" style="text-align: left">
-<figure><blockquote style="margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.35">”[Läsarcitat 1]”</blockquote><figcaption class="label" style="color: #D9BE7C">[Namn, ort]</figcaption></figure>
-<figure><blockquote style="margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.35">”[Läsarcitat 2]”</blockquote><figcaption class="label" style="color: #D9BE7C">[Namn, ort]</figcaption></figure>
-<figure><blockquote style="margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.35">”[Läsarcitat 3]”</blockquote><figcaption class="label" style="color: #D9BE7C">[Namn, ort]</figcaption></figure>
-</div>
-</div>
-</section>
-
-<section class="sektion gava" id="ge-bort">
-<div class="wrap gava-grid">
-<div style="display: flex; flex-direction: column; gap: 20px">
-<span class="skrift" style="font-size: 52px; color: #A32232">Till någon du tycker om</span>
-<h2 style="font-size: 56px">Ge bort en känsla av <em>Spanien</em></h2>
-<p style="font-size: 18px; line-height: 1.7; color: #3A4446; max-width: 46ch">En present som kommer fyra gånger. Ett helt år av sol, mat och resor, hem i brevlådan. Du får ett gåvobrev att lämna över.</p>
-<ul class="gava-tillf" aria-label="Passar till"><li>Födelsedagen</li><li>Alla hjärtans dag</li><li>Mors dag</li><li>Pensionen</li><li>Bara för att</li></ul>
-<p style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap"><span style="font-family: 'Jost', sans-serif; font-weight: 500; font-size: 54px; line-height: 1; letter-spacing: .01em">490 kr</span><span style="color: #3A4446; font-size: 17px">för ett helt år, frakt ingår</span></p>
-<div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px"><a href="#" class="btn" style="background: #1E272A; color: #FFFFFF">Köp presentprenumeration</a></div>
-<p class="label" style="color: #5C4A1E">Presenteras av [partner]</p>
-</div>
-<div class="gava-bilder">
-<img class="g1" src="bilder/e2c4eb46980bf7b5d506b2533e8eb813.jpg" alt="Omslaget till juninumret 2026">
-<img class="g2" src="bilder/4beaea3af62c64852f1746e6d07e0fab.jpg" alt="Omslaget till decembernumret 2026">
-<div class="gava-lapp"><span class="skrift" style="font-size: 34px; line-height: 1.1; color: #A32232">Grattis mamma!</span><span style="font-size: 14px; color: #5F6968">Ett helt år i Spanien</span></div>
+<figure><blockquote style="margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.35">”Jag läser golfsidorna först. Förra resan började med ett tips i tidningen, och nu planerar vi nästa.”</blockquote><figcaption class="label" style="color: #D9BE7C">Golfaren · [namn, ort]</figcaption></figure>
+<figure><blockquote style="margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.35">”Jag vill veta mer om konsten, husen och människorna. Här får jag historierna som inte står i guideboken.”</blockquote><figcaption class="label" style="color: #D9BE7C">Kulturälskaren · [namn, ort]</figcaption></figure>
+<figure><blockquote style="margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.35">”När det regnar hemma tar jag fram tidningen. Några sidor in känns det som om solen skiner.”</blockquote><figcaption class="label" style="color: #D9BE7C">Solälskaren · [namn, ort]</figcaption></figure>
 </div>
 </div>
 </section>
@@ -868,7 +837,11 @@ button.plan:hover .plan-ga i{transform:translateX(6px)}
 </div>
 </sc-if>
 
-<div style="display: flex; gap: 14px; flex-wrap: wrap"><a href="#ge-bort" class="btn btn-linje">Ge bort som present</a></div>
+<div class="ge-kort" id="ge-bort">
+<div><span class="skrift" style="font-size: 30px; color: #A32232">Till någon du tycker om</span>
+<p style="font-size: 16px; line-height: 1.5; color: #3A4446; margin-top: 4px">Ge bort den tryckta tidningen i ett år. Du får ett gåvobrev att lämna över.</p></div>
+<a href="#" class="btn" style="background: #1E272A; color: #FFFFFF">Ge bort, 490 kr</a>
+</div>
 <div class="betal" aria-label="Betalsätt"><span>Kort</span><span>Apple Pay</span><span>Google Pay</span><span>Klarna</span><span>Swish</span></div>
 </div>
 </div>
